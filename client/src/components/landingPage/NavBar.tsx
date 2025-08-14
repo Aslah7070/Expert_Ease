@@ -94,7 +94,7 @@ const NavBar = () => {
           <div className="hidden md:flex space-x-4">
             <Link
               to="/login"
-              className="menu-item bg-secondary/50  hover:bg-secondary/80 text-secondary-foreground font-semibold py-2 px-4 rounded transition-all duration-300  transform hover:scale-105"
+              className="menu-item bg-primary hover:bg-secondary/80 text-secondary-foreground font-semibold py-2 px-4 rounded transition-all duration-300  transform hover:scale-105"
             >
               Login
             </Link>
@@ -105,11 +105,9 @@ const NavBar = () => {
               Get Started
             </Link> */}
             <div className="menu-item bg-transparent">
-              {/* <ModeToggle /> */}
+
             </div>
           </div>
-
-          {/* Mobile Menu Button */}
           <div className="md:hidden">
             <button
               onClick={() => setIsMenuOpen(!isMenuOpen)}

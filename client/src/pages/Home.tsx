@@ -1,13 +1,14 @@
 
+import Demo from '../components/landingPage/Demo'
 import Hero from '../components/landingPage/Hero'
 import NavBar from '../components/landingPage/NavBar'
 
 const Home = () => {
   return (
-    <div>
+    <div className=''>
       <NavBar/>
       <Hero/>
-      <Hero/>
+      <Demo/>
     </div>
   )
 }

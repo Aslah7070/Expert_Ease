@@ -51,7 +51,20 @@ const Hero = () => {
   }, []);
 
   return (
-    <div className="relative w-full overflow-hidden bg-gradient-to-tr from-primary/10 to-primary/30">
+    <div className="relative w-full h-[600px] overflow-hidden bg-gradient-to-tr from-primary/10 to-primary/30">
+        <div className="absolute bottom-0 left-0 w-full overflow-hidden leading-[0]">
+    <svg
+      className="relative block w-full h-[110px] rotate-180"
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 1200 120"
+      preserveAspectRatio="none"
+    >
+      <path
+        d="M0,0V46.29c47.36,22.38,102.1,29.29,158.39,17.71,70.74-14.69,136.56-48.77,207.3-62.87,73.44-14.63,147.66,1.58,218.9,21.82,70.74,20.09,136.5,49.64,207.24,61.45,73.33,12.21,146.64,1.41,218.9-14.89,70.76-16.03,140.12-37.93,210.86-38.84,72.9-.93,144.83,19.29,218.9,35.71V0Z"
+        fill="#77a0ed"
+      />
+    </svg>
+  </div>
       <div className="relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 pt-12 pb-20">
