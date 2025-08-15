@@ -29,5 +29,11 @@ export const env = {
   },
    get EMAIL_PASSWORD() {
     return process.env.EMAIL_PASSWORD;
+  },
+     get GEMINI_API_KEY() {
+    return process.env.GEMINI_API_KEY;
+  },
+  get MODEL_TO_USER(){
+    return process.env.MODEL_TO_USER
   }
 };

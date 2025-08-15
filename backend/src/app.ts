@@ -7,10 +7,13 @@ import cookieParser from 'cookie-parser';
 import { env } from "./configs/env.configs";
 import { errorHandler } from "./middlewares/error.middleware";
 import { auth } from "./routes/index.routes";
+import { chatbot } from "./routes/user/chatbot.routes";
+
 
 
 
 dotenv.config();
+console.log(env.CLIENT_ORIGIN)
 const app=express()
 app.use(
   cors({
@@ -18,7 +21,7 @@ app.use(
       env.CLIENT_ORIGIN||""
     ],
     credentials: true,
-    methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH'],
+    // methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH'],
     allowedHeaders: ['Content-Type', 'Authorization'],
   })
 );
@@ -33,9 +36,10 @@ app.use(express.urlencoded({ limit: '10mb', extended: false }));
 
 
 app.use("/api/auth",auth)
+app.use("/api/chatbot",chatbot)
 
 
 
 
 app.use(errorHandler)
-export default app;
+export default app; 

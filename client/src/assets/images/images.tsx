@@ -4,4 +4,5 @@ export const IMAGES = {
   heroImg1:new URL("../landingPage/hero1.jpg",import.meta.url).href,
   heroImg2:new URL("../landingPage/hero2.jpg",import.meta.url).href,
   connections:new URL("../loginpage/connections.jpg",import.meta.url).href,
+  google:new URL("../loginpage/google-icon.svg",import.meta.url).href,
 }

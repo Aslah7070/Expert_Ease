@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
-import chatbotService from '../services/chatbots.service';
 import { MessageCircle, Send, X, Minimize, ChevronUp, Loader2 } from 'lucide-react';
+import { ChatbotController } from '../controllers/chatbot.controller';
 
 interface Message {
   type: 'user' | 'bot';
@@ -38,8 +38,11 @@ export default function ChatBot() {
   const fetchBotResponse = async (userQuery: string): Promise<string> => {
     setIsLoading(true);
     try {
-      const botReply = await chatbotService.getBotResponse(userQuery);
-      return botReply || getLocalFallbackResponse(userQuery);
+      // const botReply = await chatbotService.getBotResponse(userQuery);
+
+        const result=  await ChatbotController.chatbot(userQuery)
+          return result
+
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
     } catch (error) {
       return getLocalFallbackResponse(userQuery);

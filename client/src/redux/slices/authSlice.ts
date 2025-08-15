@@ -7,12 +7,14 @@ interface User {
 }
 export interface AuthState {
   user: User | null;
+  accessToken:string|null
   isAuthenticated: boolean;
   loading: boolean;
 }
 
 const initialState: AuthState = {
   user: null,
+  accessToken:null,
   isAuthenticated: false,
   loading: false,
 };
@@ -21,7 +23,8 @@ export const authSlice=createSlice({
         initialState,
         reducers:{
             setUser:(state,action)=>{
-                state.user=action.payload
+                state.user=action.payload.user
+                state.accessToken=action.payload.accessToken
                 state.isAuthenticated=!!action.payload
 
             },

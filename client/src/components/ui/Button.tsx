@@ -20,7 +20,7 @@ const buttonVariants = cva(
         secondary: "bg-[#1e1e1e] text-secondary-foreground shadow-sm hover:bg-secondary/80",
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
-        google:"flex items-center w-full gap-3  py-3 text-white  dark:bg-gray-900 border border-gray-300 dark:border-gray-700 rounded-lg shadow-sm hover:shadow-md hover:border-blue-500 dark:hover:bg-gray-800 transition duration-200 text-gray-800 dark:text-gray-100 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
+        google:"flex items-center w-full gap-3 bg-primary py-3 text-white  dark:bg-gray-900 border border-gray-300 dark:border-gray-700 rounded-lg shadow-sm hover:shadow-md hover:border-blue-500 dark:hover:bg-gray-800 transition duration-200 text-gray-800 dark:text-gray-100 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
       },
       size: {
         default: "h-9 px-4 py-2",

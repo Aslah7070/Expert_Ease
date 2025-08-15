@@ -38,22 +38,28 @@ export class AuthController {
     }
   };
   login: RequestHandler = async (req, res, next) => {
-    const { email, password, type } = req.body;
+    try {
+      const { email, password, type } = req.body;
     const loginResponse = await this.authService.login(email, password, type);
     if (loginResponse) {
+        if(loginResponse.refreshToken){
+         
+          setCookie(res,loginResponse.refreshToken)
+        }
       res.status(HttpStatus.OK).json({
         success: true,
         message: HttpResponse.LOGIN_SUCCESS,
-        loginResponse,
+        user:loginResponse.user,accessToken:loginResponse.accessToken
       });
-        if(loginResponse.refreshToken){
-          setCookie(res,loginResponse.refreshToken)
-        }
+      
     } else {
       res.status(HttpStatus.NOT_FOUND).json({
         success: false,
         message: HttpResponse.USER_NOT_FOUND,
       });
+    }
+    } catch (error) {
+        next(error)
     }
   };
 
@@ -67,13 +73,13 @@ export class AuthController {
       setCookie(res, refreshToken);
 
       console.log("google login success", user);
-
+ 
       res.status(HttpStatus.OK).json({
         message: HttpResponse.GOOGLE_LOGIN_SUCCESS,
         user,
         token: accessToken,
       });
-    } catch (err) {
+    } catch (err) {    
       next(err);
     }
   };

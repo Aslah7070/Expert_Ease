@@ -27,7 +27,7 @@ export class UserRepository extends BaseRepository<IUser> implements IUserReposi
     } catch (error) {
       console.error(error);
       throw new Error("errror while updating the password");
-    }
+    } 
   }
 
   

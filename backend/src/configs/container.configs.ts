@@ -4,6 +4,9 @@ import { AuthService } from "../services/implementation/auth.service";
 import { UserRepository } from "../repositories/implementation/user.repositories";
 import mongoose from "mongoose";
 import { JwtService } from "../services/implementation/jwt.service";
+import { ChatbotController } from "../controllers/implementation/chatbot.controllers";
+import { ChatbotService } from "../services/implementation/chatbot.service";
+import { ChatbotRepositories } from "../repositories/implementation/chatbot.repositories";
 
 export function registerContainer(){
 
@@ -13,5 +16,8 @@ export function registerContainer(){
     container.register("AuthService",{useClass:AuthService})
     container.register("UserRepository",{useClass:UserRepository})
     container.register("JwtService",{useClass:JwtService})
+    container.register("ChatbotController",{useClass:ChatbotController})
+    container.register("ChatbotService",{useClass:ChatbotService})
+    container.register("ChatbotRepositories",{useClass:ChatbotRepositories})
       console.log('Dependencies registered.');
 }
