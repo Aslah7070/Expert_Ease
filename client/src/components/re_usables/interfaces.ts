@@ -7,3 +7,11 @@ export interface IToolTips{
     bgColor:string;
     textColor:string
 }
+
+export interface ICardFillers{
+    name:string
+    role:string
+    image:string
+    bio:string
+    roleShort:string
+}

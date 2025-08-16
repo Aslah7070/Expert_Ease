@@ -3,12 +3,16 @@ import AppRoutes from "./routes/AppRoutes";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { Toaster } from "react-hot-toast";
+import NavBar from "./components/landingPage/NavBar";
+import Footer from "./components/landingPage/Footer";
 
 function App() {
   return (
     <>
       <BrowserRouter>
+       <NavBar/>
         <AppRoutes />
+        
         <ToastContainer
           position="top-right"
           autoClose={3000}
@@ -21,7 +25,9 @@ function App() {
           pauseOnHover
           theme="light"
         />
+        
         <Toaster position="top-right" />
+        <Footer/>
       </BrowserRouter>
     </>
   );

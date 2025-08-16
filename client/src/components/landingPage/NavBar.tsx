@@ -3,6 +3,7 @@ import {Link} from "react-router-dom"
 import { IMAGES } from '../../assets/images/images'
 import { gsap } from 'gsap';
 import { Menu, X } from 'lucide-react';
+import SearchBar from './Searchbar';
 const NavBar = () => {
       const navRef = useRef(null);
   const [isMenuOpen, setIsMenuOpen] = React.useState(false);
@@ -69,16 +70,11 @@ const NavBar = () => {
         <div className="flex justify-between h-18 mt-2 mb-2 items-center">
           <div className="flex-shrink-0">
             <Link to="/">
-              {/* <img
-                className="h-14 w-auto mt-1 transition-transform duration-300 hover:scale-105"
-                src={IMAGES.navBarLogo}
-                alt="WorkSphere Logo"
-              /> */}
               <p className='font-medium text-lg menu-item' >ExpertEase</p>
             </Link>
           </div>
           <div className="hidden md:flex space-x-8">
-            {['Home', 'Pricing', 'Contact', 'About'].map(item => (
+            {['Home','About'].map(item => (
               <Link
                 key={item}
                 to={item === 'Home' ? '/' : `/${item.toLowerCase()}`}
@@ -87,23 +83,18 @@ const NavBar = () => {
                 {item}
               </Link>
             ))}
-
+        <SearchBar/>
 
           </div>
 
           <div className="hidden md:flex space-x-4">
             <Link
               to="/login"
-              className="menu-item bg-primary hover:bg-secondary/80 text-secondary-foreground font-semibold py-2 px-4 rounded transition-all duration-300  transform hover:scale-105"
+              className="menu-item bg-primary text-black   font-semibold py-2 px-4 rounded transition-all duration-300  transform hover:scale-105"
             >
               Login
             </Link>
-            {/* <Link
-              to="/register"
-              className="menu-item bg-primary hover:bg-primary/90 text-primary-foreground font-semibold py-2 px-4 rounded transition-all duration-300 transform hover:scale-105"
-            >
-              Get Started
-            </Link> */}
+
             <div className="menu-item bg-transparent">
 
             </div>
@@ -137,18 +128,13 @@ const NavBar = () => {
           ))}
           <Link
             to="/login"
-            className="mobile-menu-item block px-3 py-2 text-foreground hover:text-primary hover:bg-muted rounded-md transition-colors duration-300"
+            className="mobile-menu-item  block px-3 py-2 text-foreground hover:text-primary hover:bg-muted rounded-md transition-colors duration-300"
           >
             Login
           </Link>
-          {/* <Link
-            to="/register"
-            className="mobile-menu-item w-full block bg-primary hover:bg-primary/90 text-primary-foreground font-semibold py-2 px-4 rounded transition-colors duration-300"
-          >
-            Get Started
-          </Link> */}
+
           <div className="mobile-menu-item px-3 py-2">
-            {/* Color Theme <ModeToggle /> */}
+           
           </div>
         </div>
       </div>
