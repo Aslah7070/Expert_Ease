@@ -60,8 +60,6 @@ const NavBar = () => {
       );
     }
   }, [isMenuOpen]);
-
-  console.log(IMAGES.navBarLogo);
   return (
   <nav
       className={`fixed w-screen z-50 transition-all duration-300  ${isScrolled ? 'bg-gradient-to-b from-[#86a8e7] via-[#86a8e7] to-[#b8c9d2] ' : 'bg-transparent '}`}
@@ -69,8 +67,10 @@ const NavBar = () => {
       <div ref={navRef} className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 ">
         <div className="flex justify-between h-18 mt-2 mb-2 items-center">
           <div className="flex-shrink-0">
-            <Link to="/">
-              <p className='font-medium text-lg menu-item' >ExpertEase</p>
+            <Link className='flex flex-col items-center' to="/">
+             <img src={IMAGES.ExpertEase_Logo} alt="" className='w-20 bg-transparent' /> <p className="font-extrabold text-lg menu-item bg-gradient-to-r from-[#0b45b1] via-[#3b70d3] to-green-600 bg-clip-text text-transparent">
+  ExpertEase
+</p>
             </Link>
           </div>
           <div className="hidden md:flex space-x-8">

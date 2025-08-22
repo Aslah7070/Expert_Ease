@@ -1,23 +1,27 @@
 import { createSlice } from "@reduxjs/toolkit";
-
-interface User {
-  email: string;
-  role: string;
-  password:string
-}
+import Cookies from "js-cookie";
+import type { DecodedToken } from "../../types/types";
+import { decodeToken, TokenUtils } from "../../lib/utils/token.utils";
+// interface User {
+//   email: string;
+//   role: string;
+//   password:string
+//   phone:string
+// }
 export interface AuthState {
-  user: User | null;
+  user: DecodedToken;
   accessToken:string|null
   isAuthenticated: boolean;
   loading: boolean;
 }
 
 const initialState: AuthState = {
-  user: null,
-  accessToken:null,
+  user: decodeToken(),
+  accessToken:TokenUtils.getToken()||null,
   isAuthenticated: false,
   loading: false,
 };
+
 export const authSlice=createSlice({
         name:"auth",
         initialState,
@@ -26,14 +30,32 @@ export const authSlice=createSlice({
                 state.user=action.payload.user
                 state.accessToken=action.payload.accessToken
                 state.isAuthenticated=!!action.payload
+                TokenUtils.setToken(action.payload?.accessToken)
 
             },
             logOut:(state)=>{
-                state.user=null
+                state.user={ id: '', name: '', role: '' };
                 state.isAuthenticated=false
-            }
+                window.location.href = '/'; 
+            },
+             rehydrate: (state) => {
+      if(typeof window !== 'undefined') {
+        const token = Cookies.get('accessToken');
+        const user = Cookies.get('user');
+        if (token) {
+          state.accessToken = token;
+          state.user = user ? JSON.parse(user) : null;
+        } else {
+          state.accessToken  = null;
+          state.user = { id: '', name: '', role: '' };
         }
+      }else{
+        return state; // If not in browser, return current state
+      }
+    },
+        }
+        
 })
 
-export const {setUser,logOut}=authSlice.actions
+export const {setUser,logOut,rehydrate}=authSlice.actions
 export default authSlice.reducer

@@ -161,7 +161,7 @@ interface Testimonial {
                     
                     className="pl-4 basis-full md:basis-1/2 lg:basis-1/4 h-60"
                   >
-                    <Card className="bg-gradient-to-tr from-[#034758] via-[#2d6979] to-[#4c80bb] w-72 p-6 rounded-xl text-black h-11/12 transform transition-all duration-300 hover:scale-105">
+                    <Card className="bg-gradient-to-tr from-[#2189a3] via-[#265a68] to-[#6cca0e] w-72 p-6 rounded-xl text-black h-11/12 transform transition-all duration-300 hover:scale-105">
                       <p className="mb-4 text-sm">{testimonial.quote}</p>
                       <div className="flex items-center gap-4">
                         <img

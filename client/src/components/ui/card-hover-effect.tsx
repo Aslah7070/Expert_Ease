@@ -5,7 +5,6 @@ import { useState } from "react";
 import { toTitleCase } from "../../lib/utils/to-camelCase";
 import { CircleArrowDown } from "lucide-react";
 
-
 export const HoverEffect = ({
   items,
   className,
@@ -14,9 +13,9 @@ export const HoverEffect = ({
     name: string;
     experience: number;
     link: string;
-    image:string
-    role:string
-    id:string
+    image: string;
+    role: string;
+    id: string;
   }[];
   className?: string;
 }) => {
@@ -31,9 +30,8 @@ export const HoverEffect = ({
     >
       {items.map((item, idx) => (
         <a
-        //   href={item?.link}
+          //   href={item?.link}
           key={item?.id}
-
           className="relative group  block p-2 h-full w-full"
           onMouseEnter={() => setHoveredIndex(idx)}
           onMouseLeave={() => setHoveredIndex(null)}
@@ -55,41 +53,43 @@ export const HoverEffect = ({
               />
             )}
           </AnimatePresence>
-<Card className="p-4 rounded-2xl shadow-md bg-gray-900 text-white flex flex-col gap-4">
+          <Card className="p-4 rounded-2xl shadow-md bg-gray-900 text-white flex flex-col gap-4">
+            <CardImage
+              src={item.image}
+              alt={item.name}
+              className="w-full h-62 object-cover rounded-xl "
+            />
+            <div className="flex flex-col justify-between ">
+              <div className="flex justify-start items-center">
+                <div>
+                  <CardTitle className="text-lg font-semibold">
+                    {toTitleCase(item.name)}
+                  </CardTitle>
+                  <CardName className="text-sm text-gray-400">
+                    {toTitleCase(item.role)}
+                  </CardName>
+                </div>
+              </div>
 
-  <CardImage 
-    src={item.image} 
-    alt={item.name} 
-    className="w-full h-62 object-cover rounded-xl "
-  />
-<div className="flex flex-col justify-between ">
-    
-  <div className="flex justify-start items-center">
-    <div>
-      <CardTitle className="text-lg font-semibold">
-        {toTitleCase(item.name)}
-      </CardTitle>
-      <CardName className="text-sm text-gray-400">
-        {toTitleCase(item.role)}
-      </CardName>
-    </div>
-
-  
-  </div>
-
- 
-  <div className="flex justify-between items-center rounded-2xl bg-gray-700 mt-2 p-1 px-2 ">
-      <div className="text-center  ">
-      <p className="text-xs text-gray-300">Experience</p>
-      <CardDescription className="text-xm font-light">
-        <span className="font-bold">{item.experience}+ year </span>
-       
-      </CardDescription>
-    </div>
-<div className=" p-1"><CircleArrowDown  /></div>
-  </div>
-</div>
-</Card>
+              <div className="flex justify-between items-center rounded-2xl bg-gray-700 mt-2 p-1 px-2 ">
+                <div className="text-center  ">
+                  <p className="text-xs text-gray-300">Experience</p>
+                  <CardDescription className="text-xm font-light">
+                    {/* <div className="font-bold relative "> */}
+                      {item.experience}{" "}
+                      {/* <span className="absolute bottom-0 left-2 text-lg">
+                        +
+                      </span>{" "} */}
+                      {/* <span className="ms-4"> year </span> */}
+                    {/* </div> */}
+                  </CardDescription>
+                </div>
+                <div className=" p-1">
+                  <CircleArrowDown />
+                </div>
+              </div>
+            </div>
+          </Card>
         </a>
       ))}
     </div>
@@ -117,8 +117,6 @@ export const Card = ({
   );
 };
 
-
-
 export const CardName = ({
   className,
   children,
@@ -145,7 +143,6 @@ export const CardTitle = ({
     </h4>
   );
 };
-
 
 export const CardImage = ({
   className,

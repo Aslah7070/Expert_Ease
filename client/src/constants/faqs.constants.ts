@@ -1,39 +1,3 @@
-// export const accordionData = [
-//   {
-//     id: "item-1",
-//     title: "About ExperEase",
-//     content: [
-//       "ExperEase is a platform designed to simplify complex tasks for businesses and individuals.",
-//       "It focuses on making processes intuitive, efficient, and user-friendly."
-//     ]
-//   },
-//   {
-//     id: "item-2",
-//     title: "Our Mission",
-//     content: [
-//       "To empower users by providing seamless experiences through innovative digital solutions.",
-//       "We believe in accessibility, efficiency, and delivering real value."
-//     ]
-//   },
-//   {
-//     id: "item-3",
-//     title: "Key Features",
-//     content: [
-//       "Task automation with AI-driven insights.",
-//       "Easy-to-use interface tailored for both beginners and professionals.",
-//       "Secure and scalable infrastructure for growing businesses."
-//     ]
-//   },
-//   {
-//     id: "item-4",
-//     title: "Why Choose ExperEase?",
-//     content: [
-//       "Reduces complexity and saves time.",
-//       "Customizable solutions that adapt to user needs.",
-//       "Reliable support and continuous improvements."
-//     ]
-//   }
-// ];
 
 
 

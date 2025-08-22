@@ -8,4 +8,5 @@ export const IMAGES = {
   AboutHero:new URL("../about/AboutHero.jpg",import.meta.url).href,
   aslah:new URL("../about/aslah.jpg",import.meta.url).href,
   child:new URL("../about/char3.jpeg",import.meta.url).href,
-}
+  ExpertEase_Logo:new URL("../landingPage/ExpertEase_logo.png",import.meta.url).href,
+} 

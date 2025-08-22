@@ -5,7 +5,7 @@ import { store } from "../redux/store"
 import { logOut } from "../redux/slices/authSlice"
 
 const BASE_URL=env.API_URL
-console.log("d",BASE_URL)
+
 const axiosInstance=await axios.create({
     baseURL:BASE_URL,
      headers: {'Content-Type': 'application/json'}
@@ -35,9 +35,10 @@ axiosInstance.interceptors.response.use((response)=>{return response},
                      originalRequest.headers.Authorization=`Bearer ${accessToken}`
                      return axiosInstance(originalRequest)
                 } catch (refreshError) {
+                    console.log("axios",refreshError)
                     store.dispatch(logOut())
                     return Promise.reject(refreshError);
-                }
+                }   
             }
              return Promise.reject(error);
          }

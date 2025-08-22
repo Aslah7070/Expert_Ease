@@ -1,4 +1,10 @@
 import type { TooltipProps } from "@mui/material/Tooltip";
+import type { FormikProps } from "formik";
+import type { ISignUp } from "../../types/types";
+
+interface FormikValues extends ISignUp {
+  confirmPassword: string;
+}
 
 export interface IToolTips{
     longText:string,
@@ -14,4 +20,11 @@ export interface ICardFillers{
     image:string
     bio:string
     roleShort:string
+}
+
+export interface PasswordInputProps{
+    label:string
+    id:string
+    name:keyof FormikValues; 
+    formik:FormikProps<FormikValues>;
 }

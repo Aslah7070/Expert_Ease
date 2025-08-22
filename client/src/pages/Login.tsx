@@ -7,31 +7,31 @@ import { Input } from "../components/ui/Input";
 import { Button } from "../components/ui/Button";
 import { useFormik } from "formik";
 import { userLogin } from "../schemas/user/validations";
-import { AuthCotroller } from "../controllers/auth.controller";
+import { AuthController } from "../controllers/auth.controller";
 import { useDispatch, useSelector } from "react-redux";
-import type { RootState } from '../redux/store';
+import type { RootState } from "../redux/store";
 
 const Login = () => {
-  const dispatch=useDispatch()
-  const navigate=useNavigate()
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
 
-  const activeUser=useSelector((state:RootState)=>state.auth.user)
-console.log(activeUser)
+  const activeUser = useSelector((state: RootState) => state.auth.user);
+  console.log(activeUser)
+
   const formik = useFormik({
     initialValues: {
       email: "",
       password: "",
     },
     validationSchema: userLogin,
-    onSubmit: async(values) => {
-  const {email,password}=values
-  console.log(values)
-try {
-        await AuthCotroller.login(email,password,"user",dispatch,navigate)
-} catch (error) {
-  console.log("erro",error);
-  
-}
+    onSubmit: async (values) => {
+      const { email, password } = values;
+      // console.log(values);
+      try {
+        await AuthController.login(email, password, "user", dispatch, navigate);
+      } catch (error) {
+        console.log("erro", error);
+      }
     },
   });
 
@@ -66,7 +66,13 @@ try {
             </h2>
           </div>
 
-          <form onSubmit={formik.handleSubmit} className="space-y-3 mt-5 w-full max-w-md mx-auto">
+          <form
+           onSubmit={(e) => {
+    e.preventDefault();  
+    formik.handleSubmit();
+  }}
+            className="space-y-3 mt-5 w-full max-w-md mx-auto"
+          >
             <div>
               <Label
                 htmlFor="email"
@@ -81,7 +87,11 @@ try {
                 value={formik.values.email}
                 onChange={formik.handleChange}
                 onBlur={formik.handleBlur}
-                className={`w-full px-4 py-1 border text-black font-bold  ${formik.touched.email && formik.errors.email ? "border-red-500":"border-gray-300"}  rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-700 transition`}
+                className={`w-full px-4 py-1 border text-black font-bold  ${
+                  formik.touched.email && formik.errors.email
+                    ? "border-red-500"
+                    : "border-gray-300"
+                }  rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-700 transition`}
                 placeholder="Enter your email"
               />
               {formik.touched.email && formik.errors.email && (
@@ -102,9 +112,14 @@ try {
                 type="password"
                 id="password"
                 name="password"
+                value={formik.values.password}
                 onChange={formik.handleChange}
                 onBlur={formik.handleBlur}
-                className={`w-full px-4 py-1 border ${formik.touched.password && formik.errors.password ? "border-red-500":"border-gray-300"}  text-black font-bold rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-700 transition`}
+                className={`w-full px-4 py-1 border ${
+                  formik.touched.password && formik.errors.password
+                    ? "border-red-500"
+                    : "border-gray-300"
+                }  text-black font-bold rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-700 transition`}
                 placeholder="Enter your password"
               />
               {formik.touched.password && formik.errors.password && (
@@ -121,7 +136,7 @@ try {
               // onClick={gooleLogin}
               variant={"google"}
               rounded={"md"}
-              type="submit"
+              type="button"
               // disabled={loading}
               className="flex justify-between mt-5 text-white "
             >

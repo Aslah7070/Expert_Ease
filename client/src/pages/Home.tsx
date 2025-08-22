@@ -10,7 +10,6 @@ const Home = () => {
     <div className=''>
      
       <Hero/>
-      {/* <Demo/> */}
      <TopExperts/>
      <Faqs/>
       <ChatBot/>

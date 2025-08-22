@@ -18,5 +18,5 @@ auth.post('/forgotPassword', authController.forgotPassword);
 auth.post('/resetPassword', authController.resetPassword);
 auth.post('/logout', authController.logout);
 
-// router.get('/verify-token', authController.verifyToken);
+auth.get('/verify-token', authController.verifyAccessToken);
 export  {auth} 

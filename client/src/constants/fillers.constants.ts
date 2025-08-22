@@ -9,7 +9,7 @@ export const fillers=[
 },
 
 {id:2,
- name:"soosa sahad",
+ name:"Moosa sahad pk",
  role:"Chief Operating Officer",
  roleShort:"COO",
  image:IMAGES.aslah,
@@ -22,6 +22,14 @@ export const fillers=[
  roleShort:"CFO",
  image:IMAGES.aslah,
  bio:"Rinsha K, our Chief Financial Officer, brings financial expertise and strategic foresight to the leadership team. She manages resources with precision and ensures the company’s long-term financial health with expert ease."
+},
+{
+  id: 4,
+  name: "Shahadiya Serin",
+  role: "Chief Technology Officer",
+  roleShort: "CTO",
+  image: IMAGES.aslah, 
+  bio: "Shahadiya Serin, our Chief Technology Officer, is a driving force behind innovation and technology strategy. With expertise in modern technologies and digital transformation, she ensures that our solutions remain cutting-edge, scalable, and impactful."
 }
 
 ]

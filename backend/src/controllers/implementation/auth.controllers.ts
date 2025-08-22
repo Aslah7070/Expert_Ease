@@ -4,9 +4,15 @@ import { HttpStatus } from "../../constants/http.status";
 import { HttpResponse } from "../../constants/http.response";
 import { AuthService } from "../../services/implementation/auth.service";
 import { setCookie } from "../../utils/cookies.utils";
+import { IPayload } from "../../interfaces/jwt.interface";
+import { IUser } from "../../interfaces/user.interface";
+import { UserService } from "../../services/implementation/user.service";
 @injectable()
 export class AuthController {
-  constructor(@inject("AuthService") private authService: AuthService) {}
+  constructor(
+    @inject("AuthService") private authService: AuthService,
+    @inject("UserService") private userService: UserService
+) {}
 
   signup: RequestHandler = async (req, res, next) => {
     try {
@@ -41,6 +47,7 @@ export class AuthController {
     try {
       const { email, password, type } = req.body;
     const loginResponse = await this.authService.login(email, password, type);
+    console.log("login",loginResponse)
     if (loginResponse) {
         if(loginResponse.refreshToken){
          
@@ -110,6 +117,7 @@ export class AuthController {
   };
   logout: RequestHandler = async (req, res, next) => {
     try {
+      console.log("log outttt")
       res.clearCookie('accessToken');
       res.clearCookie('refreshToken');
 
@@ -121,4 +129,75 @@ export class AuthController {
       next(error);
     }
   };
+
+  verifyAccessToken:RequestHandler=async(req,res,next)=>{
+          const accessToken = req.cookies.accessToken;
+      const refreshToken = req.cookies.refreshToken;
+      console.log("access",accessToken)
+       console.log("refreshToken",refreshToken)
+         if (!accessToken && !refreshToken) {
+        res.status(HttpStatus.UNAUTHORIZED).json({ success: false, message: HttpResponse.NO_TOKENS });
+        return;
+      }
+
+        let decodedToken: IPayload | null = null;
+      let newAccessToken: string | null = null;
+        if (accessToken) {
+        try {
+          decodedToken = await this.authService.verifyAccessToken(accessToken);
+        } catch {
+          if (!refreshToken) {
+            res
+              .status(HttpStatus.UNAUTHORIZED)
+              .json({ success: false, message: HttpResponse.INVALID_TOKEN });
+            return;
+          }
+        }
+      }
+       console.log("refreshToken",refreshToken)
+      if(!decodedToken&&refreshToken){
+        try {
+            const refreshResult=await this.authService.refreshTokens(refreshToken)
+            newAccessToken=refreshResult.accessToken
+            decodedToken=refreshResult.decodedToken
+        } catch (error) {
+           res
+            .status(HttpStatus.UNAUTHORIZED)
+            .json({ success: false, message: HttpResponse.INVALID_REFRESH });
+          return;
+        }
+      }
+
+      if(!decodedToken){
+         res
+          .status(HttpStatus.UNAUTHORIZED)
+          .json({ success: false, message: HttpResponse.AUTH_FAILED });
+        return;
+      }
+ console.log("decodedToken",decodedToken)
+
+      try {
+        let userData:IUser|null
+        switch(decodedToken.role){
+          case "CLIENT":  
+            userData=await this.userService.getUserByEmail(decodedToken.email)
+            break;
+            default:
+            res.status(403).json({ success: false, message: 'Invalid role' });
+            return;
+        }
+ console.log("userData",userData)
+         if (!userData) {
+          res.status(404).json({ success: false, message: 'Not found' });
+          return;
+        }
+          res.status(200).json({
+          success: true,
+             user:userData,
+        });
+      } catch (error) {
+        
+      }
+
+  }
 }

@@ -19,7 +19,7 @@ function AccordionItem({
     <AccordionPrimitive.Item
       data-slot="accordion-item"
          className={cn(
-        "space-y-2 px-5 bg-primary/40 rounded-xl hover:shadow-2xl transition-colors",
+        "space-y-5 px-5 bg-primary/40 rounded-xl hover:shadow-2xl transition-colors",
         
         "[&[data-state=open]]:bg-primary/60", 
         className
@@ -62,7 +62,7 @@ function AccordionContent({
       className="data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down overflow-hidden text-sm "
       {...props}
     >
-      <div className={cn("pt-0 pb-4", className)}>{children}</div>
+      <div className={cn("pt-0 pb-0 flex items-center", className)}>{children}</div>
     </AccordionPrimitive.Content>
   )
 }

@@ -12,12 +12,12 @@ export function Faqs() {
         <Accordion
       type="single"
       collapsible
-      className="w-8/12 h-2/3 bg-[#74a3c3dd] rounded-2xl p-8 "
-      defaultValue="item-1"
+      className="w-8/12 h-9/12 bg-[#74a3c3dd] rounded-2xl p-8 "
+      defaultValue="item-0"
     >
       {
         accordionData.map((item)=>(
-            <AccordionItem value={item.id}>
+            <AccordionItem key={item.id} value={item.id}>
         <AccordionTrigger>{item.title}</AccordionTrigger>
         <AccordionContent className="flex flex-col gap-4 text-balance">
           <p>{item.content} </p>

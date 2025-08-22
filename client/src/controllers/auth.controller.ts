@@ -2,8 +2,9 @@ import type { NavigateFunction } from "react-router-dom";
 import type { AppDispatch } from "../redux/store";
 import { AuthService } from "../services/auth.service";
 import { setUser } from "../redux/slices/authSlice";
+import type { ISignUp } from "../types/types";
 
-export class AuthCotroller {
+export class AuthController {
   static async login(
     email: string,
     password: string,
@@ -33,5 +34,15 @@ export class AuthCotroller {
       console.log(error)
       throw error
     }
+  }
+  static async userSignUp(signupData:ISignUp,dispatch: AppDispatch,navigate: NavigateFunction){
+       const response=await AuthService.signUp(signupData)
+       if(response.success){
+         const { accessToken,user} = response;
+        
+        dispatch(setUser({accessToken,user}))
+        navigate("/user")
+
+       }
   }
 }

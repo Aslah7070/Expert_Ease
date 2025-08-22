@@ -2,7 +2,7 @@ import { inject, injectable } from "tsyringe";
 import { IUserRepository } from "../../repositories/interfaces/IUserRepository";
 import { ISignUp, IUser } from "../../interfaces/user.interface";
 import { comparePasswords, hashPassword, setRedisData } from "../../helpers/helperFuntion";
-import { IJwtService } from "../../interfaces/jwt.interface";
+import { IJwtService, IPayload } from "../../interfaces/jwt.interface";
 import fetchGoogleUser from "../../utils/google.utils";
 import { createHttpError } from "../../utils/httpError.utils";
 import { HttpStatus } from "../../constants/http.status";
@@ -75,7 +75,7 @@ export class AuthService {
         const userExist = await this.UserRepository.findByEmail(googleUser.email);
 
         if (userExist) {
-            const payload = {email:userExist.email, role: userExist.role, password: userExist.password};
+            const payload = {email:userExist.email,_id:userExist._id,  role: userExist.role, password: userExist.password};
            const [accessToken, refreshToken] = await Promise.all([
         this.jwtService.generateAccessToken(payload),
         this.jwtService.generateRefreshToken(payload),
@@ -91,7 +91,7 @@ export class AuthService {
         const createdUser = await this.UserRepository.createUser(user);
         if(!createdUser) throw new Error("Account creating with goole failed")
 
-        const payload = {email: createdUser.email, role: createdUser.role, password: createdUser.password};
+        const payload = {email: createdUser.email,_id:createdUser._id, role: createdUser.role, password: createdUser.password};
 
    const [accessToken, refreshToken] = await Promise.all([
         this.jwtService.generateAccessToken(payload),
@@ -130,6 +130,7 @@ export class AuthService {
         };
     }
 
+
   async getResetPassword(
         token: string,
         password: string
@@ -153,4 +154,46 @@ export class AuthService {
             message: HttpResponse.PASSWORD_RESET_SUCCESS,
         };
     }
+    
+     async verifyAccessToken(token: string): Promise<IPayload> {
+    try {
+      const decoded = await this.jwtService.verifyJwtToken(token);
+
+      if (!decoded) {
+        throw new Error('Token verification failed');
+      }
+      return decoded;
+    } catch (error) {
+      throw error;
+    }
+  }
+
+  
+  async refreshTokens(refreshToken: string): Promise<{
+    accessToken: string;
+    decodedToken: IPayload;
+  }> {
+    try {
+      const decoded = await this.jwtService.verifyJwtToken(refreshToken);
+      if (!decoded) {
+        throw new Error('Refresh token verification failed');
+      }
+
+      const newAccessToken = await this.jwtService.generateAccessToken({
+        email: decoded.email,
+        role: decoded.role,
+        password:decoded.password,
+        _id:decoded._id
+      });
+
+      return {
+        accessToken: newAccessToken,
+        decodedToken: decoded,
+      };
+    } catch (error) {
+      throw error;
+    }
+  }
+
+
 }
