@@ -153,12 +153,22 @@ const NavBar = () => {
               {item}
             </Link>
           ))}
-          <Link
-            to="/login"
-            className="mobile-menu-item  block px-3 py-2 text-foreground hover:text-primary hover:bg-muted rounded-md transition-colors duration-300"
-          >
-            Login
-          </Link>
+
+          {!isAuthenticated ? (
+            <Link
+              to="/login"
+              className="mobile-menu-item  block px-3 py-2 text-foreground hover:text-primary hover:bg-muted rounded-md transition-colors duration-300"
+            >
+              Login
+            </Link>
+          ) : (
+            <Link
+              to="/logout"
+              className="mobile-menu-item  block px-3 py-2 text-foreground hover:text-primary hover:bg-muted rounded-md transition-colors duration-300"
+            >
+              Logout
+            </Link>
+          )}
 
           <div className="mobile-menu-item px-3 py-2"></div>
         </div>

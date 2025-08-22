@@ -16,7 +16,9 @@ export const UserSchema = new Schema<IUser>(
     createdAt: { type: Date, default: Date.now },
     updatedAt: { type: Date, default: Date.now },
     resetToken :{type :String },
-    resetTokenExpiry:{type:Date}
+    resetTokenExpiry:{type:Date},
+    terms_version:{type:String,required: true},
+    terms_date:{type:Date,default: Date.now }
   },
   { timestamps: true }
 );

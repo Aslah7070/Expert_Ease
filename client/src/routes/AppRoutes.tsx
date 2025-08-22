@@ -8,6 +8,7 @@ import MainLayout from '../layout/MainLayout'
 import { AuthHydrator } from '../redux/hooks/hydrator'
 import ProtectedRoute from './ProtectedRoute'
 import UserRoutes from './UserRoutes'
+import ExpertProfile from '../components/experts/Profile'
 
 const AppRoutes = () => {
   <AuthHydrator/>
@@ -17,6 +18,7 @@ const AppRoutes = () => {
     <Route path='/' element={<Home/>} />
   
     <Route path='/about' element={<About/>} />
+    <Route path='/expert/register'  element={<ExpertProfile/>} />
     </Route>
 
     <Route path='/login' element={<Login/>} />

@@ -2,13 +2,14 @@ import { useEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import {IMAGES} from '../../assets/images/images';
 import { Link } from 'react-router-dom';
+import { useAppSelector } from '../../redux/hooks/hook';
 
 const Hero = () => {
   const titleRef = useRef(null);
   const subtitleRef = useRef(null);
   const imageRef = useRef(null);
   const [imageLoaded, setImageLoaded] = useState(false);
-
+const isAuthenticated=useAppSelector((state)=>state.auth.isAuthenticated)
   useEffect(() => {
     const tl = gsap.timeline();
 
@@ -83,12 +84,23 @@ const Hero = () => {
                 Every conversation is a stepping stone to your next big win
               </p>
               <div>
-                <Link
+                {
+                  !isAuthenticated?(
+                    <Link
                   to="/register"
                   className="bg-primary hover:bg-primary/90 hover:scale-105 text-primary-foreground px-8 py-3 rounded-full font-medium transition-all duration-200 shadow-lg hover:shadow-xl inline-block"
                 >
-                  Get Started
+                Join as an Expert
                 </Link>
+                  ):(
+                    <Link
+                  to="/expert/register"
+                  className="bg-primary hover:bg-primary/90 hover:scale-105 text-primary-foreground px-8 py-3 rounded-full font-medium transition-all duration-200 shadow-lg hover:shadow-xl inline-block"
+                >
+                Join as an Expert
+                </Link>
+                  )
+                }
               </div>
             </div>
 
