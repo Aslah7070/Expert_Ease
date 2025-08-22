@@ -18,7 +18,7 @@ export interface AuthState {
 const initialState: AuthState = {
   user: decodeToken(),
   accessToken:TokenUtils.getToken()||null,
-  isAuthenticated: false,
+  isAuthenticated:!!TokenUtils.getToken(),
   loading: false,
 };
 
