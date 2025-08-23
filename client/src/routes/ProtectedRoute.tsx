@@ -26,7 +26,7 @@ const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
     const verifyToken = async () => {
       try {
         const response = await axiosInstance.get(`/auth/verify-token`);
-        console.log(response)
+        console.log("protected",response)
         // return <h1>afdfsd</h1>
 
         if (response.data.success) {
@@ -55,11 +55,11 @@ const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
       <div className="w-full h-screen flex items-center justify-center">
         {/* <ScaleLoader color="rgb(37, 99, 235)" /> */}
      
-        <h1>loadafdsfasd2121324567890987654</h1>
+  
       </div>
     );
   }
-  console.log("k", isAuthenticated);
+
   if (!isAuthenticated) {
     return <Navigate to="/login" state={{ from: location }} replace />;
   }

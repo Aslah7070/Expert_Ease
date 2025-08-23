@@ -1,7 +1,7 @@
 import 'reflect-metadata'
 import express from 'express';
 import { container } from 'tsyringe';
-import { AuthController } from '../controllers/implementation/auth.controllers';
+import { AuthController } from '../controllers/implementation/auth.controller';
 
 const auth = express.Router();
 

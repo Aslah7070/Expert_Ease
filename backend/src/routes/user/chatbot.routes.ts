@@ -2,7 +2,7 @@
 
 
 import express from "express"
-import { ChatbotController } from "../../controllers/implementation/chatbot.controllers";
+import { ChatbotController } from "../../controllers/implementation/chatbot.controller";
 import { container } from "tsyringe";
 const chatbot=express.Router()
 

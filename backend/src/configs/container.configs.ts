@@ -1,10 +1,10 @@
 import { container } from "tsyringe";
-import { AuthController } from "../controllers/implementation/auth.controllers";
+import { AuthController } from "../controllers/implementation/auth.controller";
 import { AuthService } from "../services/implementation/auth.service";
 import { UserRepository } from "../repositories/implementation/user.repositories";
 import mongoose from "mongoose";
 import { JwtService } from "../services/implementation/jwt.service";
-import { ChatbotController } from "../controllers/implementation/chatbot.controllers";
+import { ChatbotController } from "../controllers/implementation/chatbot.controller";
 import { ChatbotService } from "../services/implementation/chatbot.service";
 import { ChatbotRepositories } from "../repositories/implementation/chatbot.repositories";
 import { UserService } from "../services/implementation/user.service";

@@ -7,6 +7,7 @@ import { setCookie } from "../../utils/cookies.utils";
 import { IPayload } from "../../interfaces/jwt.interface";
 import { IUser } from "../../interfaces/user.interface";
 import { UserService } from "../../services/implementation/user.service";
+import { env } from "../../configs/env.configs";
 @injectable()
 export class AuthController {
   constructor(
@@ -20,7 +21,6 @@ export class AuthController {
       const registeredMail = await this.authService.signup(data);
 
       if (registeredMail) {
-        console.log(registeredMail.accessToken)
         if(registeredMail.refreshToken){
           setCookie(res,registeredMail.refreshToken)
         }
@@ -50,9 +50,12 @@ export class AuthController {
     console.log("login",loginResponse)
     if (loginResponse) {
         if(loginResponse.refreshToken){
-         
+        
+          
           setCookie(res,loginResponse.refreshToken)
         }
+
+
       res.status(HttpStatus.OK).json({
         success: true,
         message: HttpResponse.LOGIN_SUCCESS,
@@ -77,7 +80,7 @@ export class AuthController {
       const { user, accessToken, refreshToken } =
         await this.authService.googleAuth(token);
 
-      setCookie(res, refreshToken);
+      setCookie(res,refreshToken);
 
       console.log("google login success", user);
  
@@ -117,10 +120,15 @@ export class AuthController {
   };
   logout: RequestHandler = async (req, res, next) => {
     try {
-      console.log("log outttt")
+       const refreshToken = req.cookies.refreshToken;
+       console.log(refreshToken)
+      if(!refreshToken){
+      res.status(404).json({success:false,message:"cookie is not found"})
+      return
+     }
       res.clearCookie('accessToken');
       res.clearCookie('refreshToken');
-
+    
       res.status(HttpStatus.OK).json({
         success: true,
         message: HttpResponse.LOGOUT_SUCCESS,
@@ -131,7 +139,7 @@ export class AuthController {
   };
 
   verifyAccessToken:RequestHandler=async(req,res,next)=>{
-          const accessToken = req.cookies.accessToken;
+          const accessToken = req.cookies;
       const refreshToken = req.cookies.refreshToken;
       console.log("access",accessToken)
        console.log("refreshToken",refreshToken)
@@ -174,7 +182,7 @@ export class AuthController {
           .json({ success: false, message: HttpResponse.AUTH_FAILED });
         return;
       }
- console.log("decodedToken",decodedToken)
+
 
       try {
         let userData:IUser|null

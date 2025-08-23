@@ -28,6 +28,7 @@ export class AuthController {
         };
 
         const route = roleRoutes[role as keyof typeof roleRoutes];
+        console.log("hello",route)
         navigate(route);
       }
     } catch (error) {

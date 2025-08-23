@@ -64,7 +64,7 @@ const navigate=useNavigate()
           />
         </div>
 
-        <div className=" relative flex-1 flex flex-col  bg-[#86a8e7] justify-center p-8">
+        <div className=" relative flex-1 flex flex-col  md:bg-[#86a8e7] justify-center p-8">
           <div className="bg-red-60 absolute right-0 top-0">
             <SmallTooltip
               bgColor="black"
@@ -152,7 +152,7 @@ const navigate=useNavigate()
               )}
             </div>
 
-            <div className="flex justify-between">
+            <div className="md:flex justify-between">
                <PasswordInput  label="Password" id="password" name="password" formik={formik} />
                <PasswordInput  label="Password" id="confirmPassword" name="confirmPassword" formik={formik} />
             </div>

@@ -166,7 +166,7 @@ const NavBar = () => {
             onClick={(item) =>handleDropDown(item)}
                 />
               ) : (
-                <LogIn />
+                <LogIn onClick={()=>navigate("/login")} />
               )}
             {/* </button> */}
           </div>
@@ -236,9 +236,9 @@ const NavBar = () => {
             path: "/profile",
             icon: <SquareUser className="w-8 h-8 text-blue-800" />,
           },
-        ].map((item) => (
+        ].map((item,index) => (
           <Link
-            // key={item}
+            key={index}
             to={item.name === "Home" ? "/" : `/${item.name.toLowerCase()}`}
             className="mobile-menu-item  block px-3 py-2 text-foreground hover:text-primary hover:bg-muted  rounded-md transition-colors duration-300"
           >

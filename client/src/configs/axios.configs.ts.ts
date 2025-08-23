@@ -8,7 +8,8 @@ const BASE_URL=env.API_URL
 
 const axiosInstance=await axios.create({
     baseURL:BASE_URL,
-     headers: {'Content-Type': 'application/json'}
+     headers: {'Content-Type': 'application/json'},
+     withCredentials:true
 })
 
 // Request Interceptor: Attach Access Token
