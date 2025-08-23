@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { IMAGES } from "../../assets/images/images";
 import { gsap } from "gsap";
-import {  Home, Info, LogIn, Phone, Settings, SquareUser } from "lucide-react";
+import { Home, Info, LogIn, Phone, Settings, SquareUser } from "lucide-react";
 import SearchBar from "./Searchbar";
 import { CustomDropdown } from "../re_usables/Dropdown";
 import { getMenuItems } from "../../constants/menu-items";
@@ -75,7 +75,7 @@ const NavBar = () => {
           : "bg-transparent "
       }`}
     >
-      <div ref={navRef} className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 ">
+      <div ref={navRef} className="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8 ">
         <div className="flex justify-between px-6 h-18 mt-2 mb-2 items-center">
           <div className="flex-shrink-0">
             <Link className="flex flex-col items-center" to="/">
@@ -135,20 +135,33 @@ const NavBar = () => {
             >
               {/* <ChatBot/> */}
               {/* {isMenuOpen ? <X size={24} /> : <Menu size={24} />} */}
-              <LogIn />
+              {isAuthenticated ? (
+                <CustomDropdown
+                  label={
+                    <div className="flex items-center rounded-full gap-2">
+                      <img
+                        src="https://static.vecteezy.com/system/resources/previews/003/715/527/non_2x/picture-profile-icon-male-icon-human-or-people-sign-and-symbol-vector.jpg"
+                        alt="profile"
+                        className="w-10 h-10 rounded-full"
+                      />
+                    </div>
+                  }
+                  items={menuItems}
+                />
+              ) : (
+                <LogIn />
+              )}
             </button>
           </div>
         </div>
       </div>
-
-
 
       {/* <div
         className={` transition-all duration-300 ease-in-out ${
           isMenuOpen ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
         } overflow-hidden`}
       > */}
-        {/* <div className="px-4 pt-2 pb-3 space-y-3 bg-card">
+      {/* <div className="px-4 pt-2 pb-3 space-y-3 bg-card">
           {["Home", "Pricing", "Contact", "About"].map((item) => (
             <Link
               key={item}
@@ -181,44 +194,45 @@ const NavBar = () => {
           <div className="mobile-menu-item px-3 py-2"> </div>
         </div> */}
 
-         
       {/* </div> */}
 
-      <div className="   flex md:hidden px-6  w-full border bg-white   justify-evenly items-center   bottom-0  fixed pt-2 pb-3  ">
-          {[
-  { name: "Home", path: "/", icon: <Home className="w-8 h-8 text-green-950"  /> },
-  // { name: "Pricing", path: "/pricing", icon: <DollarSign className="w-5 h-5" /> },
-  { name: "Contact", path: "/contact", icon: <Phone className="w-8 h-8 text-red-900" /> },
-  { name: "About", path: "/about", icon: <Info className="w-8 h-8 text-yellow-500" /> },
-  { name: "Profile", path: "/profile", icon: <SquareUser className="w-8 h-8 text-blue-800" /> },
-].map((item) => (
-            <Link
-              // key={item}
-              to={item.name === "Home" ? "/" : `/${item.name.toLowerCase()}`}
-              className="mobile-menu-item  block px-3 py-2 text-foreground hover:text-primary hover:bg-muted  rounded-md transition-colors duration-300"
-            >
-              {item.icon}
-            </Link>
-          ))}
+      <div className="   flex md:hidden px-6  w-full border bg-black   justify-evenly items-center   bottom-0  fixed pt-2 pb-3 ">
+        {[
+          {
+            name: "Home",
+            path: "/",
+            icon: <Home className="w-8 h-8 text-green-950" />,
+          },
+          // { name: "Pricing", path: "/pricing", icon: <DollarSign className="w-5 h-5" /> },
+          {
+            name: "Contact",
+            path: "/contact",
+            icon: <Phone className="w-8 h-8 text-red-900" />,
+          },
+          {
+            name: "About",
+            path: "/about",
+            icon: <Info className="w-8 h-8 text-yellow-500" />,
+          },
+          {
+            name: "Profile",
+            path: "/profile",
+            icon: <SquareUser className="w-8 h-8 text-blue-800" />,
+          },
+        ].map((item) => (
+          <Link
+            // key={item}
+            to={item.name === "Home" ? "/" : `/${item.name.toLowerCase()}`}
+            className="mobile-menu-item  block px-3 py-2 text-foreground hover:text-primary hover:bg-muted  rounded-md transition-colors duration-300"
+          >
+            {item.icon}
+          </Link>
+        ))}
 
-          {!isAuthenticated ? (
-            <Link
-              to="/login"
-              className="mobile-menu-item border border-none  block px-3 py-2 text-foreground hover:text-primary hover:bg-muted rounded-md transition-colors duration-300"
-            >
-              Login
-            </Link>
-          ) : (
-            <span
-          
-              className="mobile-menu-item  block   py-2 text-foreground hover:text-primary hover:bg-muted rounded-md transition-colors duration-300"
-            >
-            <Settings className="w-8 h-8 text-gray-800" />
-            </span>
-          )}
-
-
-        </div>
+        <span className="mobile-menu-item  block   py-2 text-foreground hover:text-primary hover:bg-muted rounded-md transition-colors duration-300">
+          <Settings className="w-8 h-8 text-gray-800" />
+        </span>
+      </div>
     </nav>
   );
 };
