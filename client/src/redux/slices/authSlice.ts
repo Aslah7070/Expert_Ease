@@ -36,6 +36,7 @@ export const authSlice=createSlice({
             logOut:(state)=>{
                 state.user={ id: '', name: '', role: '' };
                 state.isAuthenticated=false
+                TokenUtils.removeToken()
                 window.location.href = '/'; 
             },
              rehydrate: (state) => {

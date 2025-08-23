@@ -1,7 +1,7 @@
 import type { NavigateFunction } from "react-router-dom";
 import type { AppDispatch } from "../redux/store";
 import { AuthService } from "../services/auth.service";
-import { setUser } from "../redux/slices/authSlice";
+import { logOut, setUser } from "../redux/slices/authSlice";
 import type { ISignUp } from "../types/types";
 
 export class AuthController {
@@ -42,6 +42,17 @@ export class AuthController {
         
         dispatch(setUser({accessToken,user}))
         navigate("/user")
+
+       }
+  }
+
+  static async logout(dispatch: AppDispatch,navigate: NavigateFunction){
+    const response=await AuthService.logOut()
+    if(response.success){
+ 
+        
+        dispatch(logOut())
+        navigate("/")
 
        }
   }

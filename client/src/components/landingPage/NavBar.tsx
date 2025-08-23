@@ -1,20 +1,21 @@
-import React, { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { IMAGES } from "../../assets/images/images";
 import { gsap } from "gsap";
 import { Home, Info, LogIn, Phone, Settings, SquareUser } from "lucide-react";
 import SearchBar from "./Searchbar";
 import { CustomDropdown } from "../re_usables/Dropdown";
-import { getMenuItems } from "../../constants/menu-items";
-import { useAppSelector } from "../../redux/hooks/hook";
+;
+import { useAppDispatch, useAppSelector } from "../../redux/hooks/hook";
+import { AuthController } from "../../controllers/auth.controller";
 
 const NavBar = () => {
   const navRef = useRef(null);
-  const [isMenuOpen, setIsMenuOpen] = React.useState(false);
+  // const [isMenuOpen, setIsMenuOpen] = React.useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const isAuthenticated = useAppSelector((state) => state.auth.isAuthenticated);
-  const navigate = useNavigate();
-  const menuItems = getMenuItems(navigate);
+   const navigate=useNavigate()
+   const dispatch=useAppDispatch()
   useEffect(() => {
     const handleScroll = () => {
       if (window.scrollY > 0) {
@@ -48,25 +49,40 @@ const NavBar = () => {
     );
   }, []);
 
-  useEffect(() => {
-    if (isMenuOpen) {
-      const mobileMenuItems = document.querySelectorAll(".mobile-menu-item");
-      gsap.fromTo(
-        mobileMenuItems,
-        {
-          x: -20,
-          opacity: 0,
-        },
-        {
-          x: 0,
-          opacity: 1,
-          duration: 0.5,
-          stagger: 0.1,
-          ease: "power2.out",
-        }
-      );
+  // useEffect(() => {
+  //   if (isMenuOpen) {
+  //     const mobileMenuItems = document.querySelectorAll(".mobile-menu-item");
+  //     gsap.fromTo(
+  //       mobileMenuItems,
+  //       {
+  //         x: -20,
+  //         opacity: 0,
+  //       },
+  //       {
+  //         x: 0,
+  //         opacity: 1,
+  //         duration: 0.5,
+  //         stagger: 0.1,
+  //         ease: "power2.out",
+  //       }
+  //     );
+  //   }
+  // }, [isMenuOpen]);
+
+  const handleDropDown=async(item: { name?: string|undefined })=>{
+    switch(item.name){
+          case "Logout":
+            await AuthController.logout(dispatch,navigate)
+            break;
+          case "Profile":
+            navigate("/profile");
+            break;
+          // eslint-disable-next-line @typescript-eslint/no-unused-expressions
+          default: null
     }
-  }, [isMenuOpen]);
+  }
+
+  const items=[{name:"Profile",id:1},{name:"Logout",id:2}]
   return (
     <nav
       className={`fixed w-screen z-50 transition-all duration-300  ${
@@ -102,7 +118,7 @@ const NavBar = () => {
             <SearchBar />
           </div>
 
-          <div className="hidden md:flex space-x-4">
+          <div className="hidden md:flex space-x-4 ">
             {isAuthenticated ? (
               <CustomDropdown
                 label={
@@ -114,7 +130,8 @@ const NavBar = () => {
                     />
                   </div>
                 }
-                items={menuItems}
+                items={items}
+            onClick={(item) =>handleDropDown(item)}
               />
             ) : (
               <Link
@@ -128,14 +145,13 @@ const NavBar = () => {
             <div className="menu-item bg-transparent"></div>
           </div>
           <div className="md:hidden">
-            <button
+            {/* <button
               onClick={() => setIsMenuOpen(!isMenuOpen)}
               className="text-foreground hover:text-primary transition-colors duration-300"
               aria-label="Toggle menu"
-            >
-              {/* <ChatBot/> */}
-              {/* {isMenuOpen ? <X size={24} /> : <Menu size={24} />} */}
+            > */}
               {isAuthenticated ? (
+         
                 <CustomDropdown
                   label={
                     <div className="flex items-center rounded-full gap-2">
@@ -146,12 +162,13 @@ const NavBar = () => {
                       />
                     </div>
                   }
-                  items={menuItems}
+                     items={items}
+            onClick={(item) =>handleDropDown(item)}
                 />
               ) : (
                 <LogIn />
               )}
-            </button>
+            {/* </button> */}
           </div>
         </div>
       </div>

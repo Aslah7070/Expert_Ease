@@ -17,6 +17,9 @@ export const env = {
   get CLIENT_ORIGIN() {
     return process.env.CLIENT_ORIGIN;
   },
+    get CLIENT_ORIGIN_LOCAL() {
+    return process.env.CLIENT_ORIGIN_LOCAL;
+  },
   get RESET_PASS_URL() {
     return process.env.RESET_PASS_URL;
   },

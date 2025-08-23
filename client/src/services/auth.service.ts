@@ -27,4 +27,15 @@ export class AuthService{
              }
         }
     }
+
+    static async logOut(){
+        try {
+             const response=await axiosInstance.post("/auth/logout")
+             return response.data
+        } catch (error) {
+               if(error){
+                handleApiError(error)
+             }
+        }
+    }
 }
