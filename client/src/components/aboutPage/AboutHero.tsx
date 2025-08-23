@@ -32,8 +32,8 @@ const AboutHero = () => {
   return (
     <section
     ref={pageRef}
-    className="min-h-screen flex items-center justify-center bg-gradient-to-b from-background to-muted px-6 lg:px-20 py-16">
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center max-w-6xl w-full">
+    className="min-h-screen w-full  flex items-center justify-center bg-gradient-to-b from-background to-muted px-6 lg:px-20 py-16">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center  max-w-6xl w-full">
         <div className="animate-in space-y-6">
           <h2 className="text-4xl lg:text-5xl font-extrabold text-foreground leading-tight">
             Our Journey to <span className="text-primary">ExpertEase</span>

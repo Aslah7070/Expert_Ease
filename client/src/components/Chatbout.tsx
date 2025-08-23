@@ -105,7 +105,7 @@ export default function ChatBot() {
   };
 
   return (
-    <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end">
+    <div className="fixed md:bottom-6  top-32  right-6  md:right-6 z-50 flex flex-col items-end">
       {isOpen && (
         <div 
           className={`bg-card rounded-2xl shadow-xl w-80 sm:w-96 transition-all duration-300 mb-4 border border-border overflow-hidden flex flex-col ${

@@ -7,7 +7,7 @@ import TestimonialsSection from '../components/aboutPage/Testimonials'
 
 const About = () => {
   return (
-    <div  className='p-20 space-y-5' >
+    <div  className=' p-2 md:p-20 space-y-5' >
       <AboutHero/>
       <Mission/>
       <Fillers/>

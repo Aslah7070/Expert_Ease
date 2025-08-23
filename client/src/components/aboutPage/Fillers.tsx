@@ -22,14 +22,18 @@ const Fillers = () => {
       <p className="text-md text-gray-500 max-w-md mx-auto mb-10">
         Meet the minds behind our success and see how they shape our company's vision.
       </p>
-      <div className="flex justify-around">
-        {
-          fillers.map((data)=>(
-               <Card  key={data.id} name={data.name} role={data.role} image={data.image} bio={data.bio} roleShort={data.roleShort} />
-          ))
-        }
-     
-      </div>
+  <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-6">
+  {fillers.map((data) => (
+    <Card
+      key={data.id}
+      name={data.name}
+      role={data.role}
+      image={data.image}
+      bio={data.bio}
+      roleShort={data.roleShort}
+    />
+  ))}
+</div>
     </div>
   )
 }

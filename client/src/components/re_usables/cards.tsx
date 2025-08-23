@@ -29,7 +29,7 @@ const pageRef = useRef(null);
    
     gsap.from(".filler-card", {
       opacity: 0,
-      y: 30,
+      y: 20,
       duration: 5.8,
       stagger: 2.2,
       ease: "power2.out",
@@ -44,7 +44,7 @@ const pageRef = useRef(null);
   return () => ctx.revert(); 
 }, []);
   return (
-    <div ref={pageRef} className="max-w-xs w-full filler-card group/card">
+    <div ref={pageRef} className="w-full sm:w-2/2 md:w-3/3 lg:w-full p-2 filler-card group/card">
       <div
         className={cn(
           " cursor-pointer overflow-hidden relative card h-96 rounded-md shadow-xl  max-w-sm mx-auto backgroundImage flex flex-col justify-between p-4",

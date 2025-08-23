@@ -13,8 +13,8 @@ export interface IUser extends Document {
   updatedAt: Date;
   resetToken: string;
   resetTokenExpiry: Date;
-  terms_version:string;
-  terms_date:Date;
+  // terms_version:string;
+  // terms_date:Date;
 }
 
 export interface IBaseRepository<T extends Document> {
