@@ -2,12 +2,13 @@ import { env } from "../configs/env.configs";
 import { Response } from "express";
 
 export function setCookie(res: Response, refreshToken: string) {
-
+console.log("cookie secure",env.NODE_ENV==="PRODUCTION")
+console.log("cookie ",env.NODE_ENV=="PRODUCTION")
     res.cookie("refreshToken", refreshToken, {
        httpOnly: true,
             secure: env.NODE_ENV==="PRODUCTION",
             maxAge: 7 * 24 * 60 * 60 * 1000,
-            sameSite: "lax", 
+            sameSite:env.NODE_ENV === "PRODUCTION" ? "none" : "lax",
     });
 }
 
