@@ -20,6 +20,7 @@ const AppRoutes = () => {
   <Routes>
     <Route element={<MainLayout/>}>
     <Route path='/' element={<Home/>} />
+    <Route path='/user' element={<Home/>} />
   
     <Route path='/about' element={<About/>} />
     <Route  path='/privacy-policy' element={<PrivacyPolicy/>} />
