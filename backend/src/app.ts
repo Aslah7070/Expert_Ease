@@ -20,7 +20,7 @@ const allowedOrigins = [
 const app=express()
 app.use(
   cors({
-    origin:env.CLIENT_ORIGIN_LOCAL,
+    origin:allowedOrigins,
     credentials: true,
     methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH'],
     allowedHeaders: ['Content-Type', 'Authorization'],
