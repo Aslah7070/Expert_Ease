@@ -216,7 +216,7 @@ const handleRemove=(index:number,key:Section)=>{
                     + Add
                   </button>
                 ) : (
-                  <div className="flex items-center">
+                  <div className="md:flex items-center bg-red-0">
                     <input
                     ref={inputRef}
                       maxLength={12} 
@@ -225,16 +225,18 @@ const handleRemove=(index:number,key:Section)=>{
                       className="rounded-md border py-2 border-gray-700  w-26 px-1 text-md text-black"
                       type="text"
                     />
-                    <X onClick={()=>handleCancelSkill("skills")} className="text-red-800" />
+                  <div className="flex justify-end">
+                      <X onClick={()=>handleCancelSkill("skills")} className="text-red-800" />
                     <Check
                       onClick={()=>handleAddSkills("skills")}
                       className="text-green-800"
                     />
                   </div>
+                  </div>
                 )}
               </div>
               <div className="w-8/12 ">
-                <div className="grid grid-cols-4 gap-2">
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
                   {formik.values.skills.map((skill,index) => (
                    <div className="relative   h-12  px-3  flex items-center justify-center " >
                      <span className="border overflow-x-scroll no-scrollbar px-3 py-1 w-full text-sm border-black whitespace-nowrap  rounded-md text-black flex items-center justify-center ">
@@ -274,7 +276,7 @@ const handleRemove=(index:number,key:Section)=>{
                     + Add
                   </button>
                 ) : (
-                  <div className="flex items-center">
+                  <div className="md:flex items-center">
                     <input
                     ref={inputRef}
                       maxLength={12} 
@@ -283,16 +285,18 @@ const handleRemove=(index:number,key:Section)=>{
                       className="rounded-md border py-2 border-gray-700  w-26 px-1 text-md text-black"
                       type="text"
                     />
-                    <X onClick={()=>handleCancelSkill("language")} className="text-red-800" />
+               <div className="flex justify-end">
+                     <X onClick={()=>handleCancelSkill("language")} className="text-red-800" />
                     <Check
                       onClick={()=>handleAddSkills("language")}
                       className="text-green-800"
                     />
+               </div>
                   </div>
                 )}
               </div>
               <div className="w-8/12 ">
-                <div className="grid grid-cols-4 gap-2">
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
                   {formik.values.languages.map((language,index) => (
                    <div className="relative   h-12  px-3   flex items-center justify-center " >
                      <span className="border overflow-x-scroll no-scrollbar px-3 py-1 w-full text-sm border-black whitespace-nowrap  rounded-md text-black flex items-center justify-center ">
