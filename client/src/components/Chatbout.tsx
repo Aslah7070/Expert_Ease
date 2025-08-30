@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { MessageCircle, Send, X, Minimize, ChevronUp, Loader2 } from 'lucide-react';
+import { MessageCircle, Send, X, Minimize, Loader2, Expand } from 'lucide-react';
 import { ChatbotController } from '../controllers/chatbot.controller';
 
 interface Message {
@@ -11,6 +11,7 @@ interface Message {
 export default function ChatBot() {
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const [isMinimized, setIsMinimized] = useState<boolean>(false);
+
   const [messages, setMessages] = useState<Message[]>([
     { 
       type: 'bot', 
@@ -38,7 +39,7 @@ export default function ChatBot() {
   const fetchBotResponse = async (userQuery: string): Promise<string> => {
     setIsLoading(true);
     try {
-      // const botReply = await chatbotService.getBotResponse(userQuery);
+ 
 
         const result=  await ChatbotController.chatbot(userQuery)
           return result
@@ -105,11 +106,11 @@ export default function ChatBot() {
   };
 
   return (
-    <div className="fixed md:bottom-6  top-32  right-6  md:right-6 z-50 flex flex-col items-end">
+    <div className={`fixed ${isMinimized&& "bottom-0"}  ${!isMinimized&&"bottom-20"}  right-6 z-50 flex flex-col items-end`}>
       {isOpen && (
         <div 
           className={`bg-card rounded-2xl shadow-xl w-80 sm:w-96 transition-all duration-300 mb-4 border border-border overflow-hidden flex flex-col ${
-            isMinimized ? 'h-16' : 'h-96 sm:h-[450px]'
+            isMinimized ? 'h-[620px]' : 'h-96 sm:h-[450px]'
           }`}
           style={{ 
             boxShadow: '0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1)' 
@@ -127,7 +128,7 @@ export default function ChatBot() {
                 onClick={toggleMinimized} 
                 className="p-1 text-white/80 hover:text-white transition-colors"
               >
-                {isMinimized ? <ChevronUp size={18} /> : <Minimize size={18} />}
+                {isMinimized ? <Minimize size={18} /> : <Expand size={18} /> }
               </button>
               <button 
                 onClick={toggleChat} 
@@ -138,7 +139,7 @@ export default function ChatBot() {
             </div>
           </div>
 
-          {!isMinimized && (
+         
             <>
               <div 
                 className="flex-1 p-4 overflow-y-auto"
@@ -219,7 +220,7 @@ export default function ChatBot() {
                 </div>
               </div>
             </>
-          )}
+
         </div>
       )}
       

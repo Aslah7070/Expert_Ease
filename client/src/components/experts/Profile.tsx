@@ -1,34 +1,129 @@
+import { useFormik } from "formik";
+import { Check, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import OutsideClickHandler from "react-outside-click-handler";
+import { toTitleCase } from "../../lib/utils/to-camelCase";
 
+
+type Section = "skills" | "language";
 
 export default function ExpertProfile() {
-  return (
-    <div className="min-h-screen relative bg-gradient-to-tr from-primary/10 to-[#86a8e7] text-white px-20 pt-32   space-y-5">
+    const [toggleState, setToggleState] = useState <Record<Section,boolean> >({
+    skills: false,
+    language: false,
+  });
+  const [skillInput, setSkillInput] = useState("");
+  const [languageInput, setLanguageInput] = useState("");
+  const inputRef=useRef<HTMLInputElement | null>(null)
+  console.log(toggleState);
+  const formik = useFormik({
+    initialValues: {
+      firstName: "",
+      lastName: "",
+      phone: "",
+      profileImage: "",
+      profession: "",
+      location: "",
+      experience: "",
+      about: "",
+      skills: [],
+      languages:[],
+      termsVersion: "",
+      privacyVersion: "",
+    },
+    validationSchema: "",
+    onSubmit: () => {
+      alert("submitted");
+    },
+  });
+
+  const handleToggle=(key:Section)=>{
+    setToggleState((prev)=>({
+      ...prev,
+      [key]:!prev[key], 
+    }))
+  }
+  const handleAddSkills = (key:Section) => {
+    if (skillInput.trim()) {
+      formik.setFieldValue("skills", [
+        ...formik.values.skills,
+        skillInput.trim(),
+      ]);
+      setSkillInput("");
+      setToggleState((prev)=>({
+        ...prev,
+        [key]:false
+      }));
+    }else if(languageInput.trim()){
+      formik.setFieldValue("languages",[
+        ...formik.values.languages,
+        languageInput.trim()
+      ])
+      setLanguageInput("")
+           setToggleState((prev)=>({
+        ...prev,
+        [key]:false
+      }));
+    }
+  };
+  const handleCancelSkill = (key:Section) => {
+    setSkillInput("");
+    setLanguageInput("")
+    setToggleState((prev)=>({
+      ...prev,
+      [key]:false
+    }));
+  };
+
+  useEffect(() => {
+  if (toggleState && inputRef.current) {
+    inputRef.current.focus();
+  }
+}, [toggleState]);
+
+const handleRemove=(index:number,key:Section)=>{
+  switch(key){
+    case "skills":
+{    const updatedSkills=formik.values.skills.filter((_,ind)=>ind!==index)
+   formik.setFieldValue("skills",updatedSkills)}
+   break;
+   case "language":
+    {    const updatedLanguage=formik.values.languages.filter((_,ind)=>ind!==index)
+   formik.setFieldValue("languages",updatedLanguage)}
+   break
+  }
  
-      <div className="h-40 w-full  text-[#895489] shadow-2xl  rounded-lg bg-gradient-to-tr from-[#86a8e7] via-[#6e8a9b] to-[#86a8e7]" />
+}
 
-   
-      <div className=" px-8 bg-gradient-to-tr  ">
+  return (
+    <div className="min-h-screen relative bg-gradient-to-tr from-primary/10 to-[#86a8e7] text-white px-5 md:px-20 pt-32   space-y-5">
+      <div className=" h-52 md:h-60 w-full relative ">
+        <div className=" h-32 md:h-40 w-full  text-[#895489] shadow-2xl  rounded-lg bg-gradient-to-tr from-[#86a8e7] via-[#6e8a9b] to-[#86a8e7]">
+          <div className="absolute left-5  top-5/12 ">
+            <label className="flex h-32 w-32 cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed border-gray-600 bg-gradient-to-tr from-[#86a8e7] via-[#6e8a9b] to-[#86a8e7] hover:border-[#041a05]">
+              <span className="text-xs text-gray-400">Click to Upload</span>
+              <span className="text-xs text-gray-400">Profile image</span>
+              <input type="file" className="hidden" />
+            </label>
+          </div>
 
-        <div className="absolute  top-2/12 ">
-          <label className="flex h-32 w-32 cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed border-gray-600 bg-gradient-to-tr from-[#86a8e7] via-[#6e8a9b] to-[#86a8e7] hover:border-[#041a05]">
-            <span className="text-xs text-gray-400">Click to Upload</span>
-            <span className="text-xs text-gray-400">Profile image</span>
-            <input type="file" className="hidden" />
-          </label>
+          <div className=" absolute left-5  top-8/12  ml-36 text-black bg-amber-40">
+            <h1 className="text-2xl font-semibold ">Aslah</h1>
+            <p className="text-[#03222c]">aslah.c77@gmail.com</p>
+          </div>
         </div>
+      </div>
 
-       
-        <div className=" ml-36 text-black bg-amber-40">
-          <h1 className="text-2xl font-semibold ">Aslah</h1>
-          <p className="text-[#03222c]">aslah.c77@gmail.com</p>
-        </div>
-
-       
+      <div className=" md:px-8 bg-gradient-to-tr  ">
         <div className="mt-8 rounded-lg border-2 border-gray-800 bg-gradient-to-tr from-primary/10 to-[#86a8e7] p-6">
-          <h2 className="mb-6 text-lg font-semibold  text-black">Personal Information</h2>
+          <h2 className="mb-6 text-lg font-semibold  text-black">
+            Personal Information
+          </h2>
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             <div>
-              <label className="mb-2 block text-sm text-black font-medium">First Name</label>
+              <label className="mb-2 block text-sm text-black font-medium">
+                First Name
+              </label>
               <input
                 type="text"
                 placeholder="Enter first name"
@@ -36,15 +131,20 @@ export default function ExpertProfile() {
               />
             </div>
             <div>
-              <label className="mb-2 block text-sm text-black font-medium">Last Name</label>
+              <label className="mb-2 block text-sm text-black font-medium">
+                Last Name
+              </label>
               <input
+              
                 type="text"
                 placeholder="Enter last name"
                 className="w-full rounded-md border border-gray-700 bg-transparent px-3 py-2 text-sm text-black focus:border-purple-600 focus:ring focus:ring-purple-600/20"
               />
             </div>
             <div>
-              <label className="mb-2 block text-sm text-black font-medium">Phone Number</label>
+              <label className="mb-2 block text-sm text-black font-medium">
+                Phone Number
+              </label>
               <input
                 type="text"
                 defaultValue="8138825296"
@@ -52,7 +152,9 @@ export default function ExpertProfile() {
               />
             </div>
             <div>
-              <label className="mb-2 block text-sm text-black font-medium">Experience (Decimal)</label>
+              <label className="mb-2 block text-sm text-black font-medium">
+                Experience (Decimal)
+              </label>
               <input
                 type="number"
                 defaultValue={0}
@@ -60,7 +162,9 @@ export default function ExpertProfile() {
               />
             </div>
             <div>
-              <label className="mb-2 block text-sm text-black font-medium">Location (Optional)</label>
+              <label className="mb-2 block text-sm text-black font-medium">
+                Location (Optional)
+              </label>
               <input
                 type="text"
                 defaultValue="Kochi, Kerala, India"
@@ -68,7 +172,9 @@ export default function ExpertProfile() {
               />
             </div>
             <div>
-              <label className="mb-2 block text-sm text-black font-medium">Profession</label>
+              <label className="mb-2 block text-sm text-black font-medium">
+                Profession
+              </label>
               <input
                 type="text"
                 placeholder="Enter profession"
@@ -78,7 +184,6 @@ export default function ExpertProfile() {
           </div>
         </div>
 
-   
         <div className="mt-6 rounded-lg  border-2 border-gray-800 bg-gradient-to-tr from-primary/10 to-[#86a8e7] p-6">
           <h2 className="mb-4 text-lg font-semibold text-black ">About</h2>
           <textarea
@@ -88,43 +193,158 @@ export default function ExpertProfile() {
           />
         </div>
 
-         <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
-          <div className="rounded-lg border-2 border-gray-800 bg-gradient-to-tr from-primary/10 to-[#86a8e7] p-6">
-            <h2 className="mb-4 text-lg font-semibold text-black">Skills & Expertise</h2>
-            <button className="px-4 py-2 rounded-lg border border-gray-700 text-black hover:bg-purple-600 hover:text-white transition">
-              + Add
-            </button>
-          </div>
-          <div className="rounded-lg border-2 border-gray-800 bg-gradient-to-tr from-primary/10 to-[#86a8e7] p-6">
-            <h2 className="mb-4 text-lg font-semibold text-black">Languages</h2>
-            <button className="px-4 py-2 rounded-lg border border-gray-700 text-black hover:bg-purple-600 hover:text-white transition">
-              + Add
-            </button>
-          </div>
+        <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2 ">
+          <OutsideClickHandler
+            onOutsideClick={() => {
+              setToggleState((prev)=>({
+                ...prev,
+                skills:false
+              }));
+            }}
+          >
+            <div className="rounded-lg border-2 flex overflow-y-auto  border-gray-800 bg-gradient-to-tr from-primary/10 to-[#86a8e7] p-6">
+              <div className="w-1/3">
+                <h2 className="mb-4 text-lg font-semibold text-black">
+                  Skills & Expertise
+                </h2>
+
+                {!toggleState.skills ? (
+                  <button
+                    onClick={() => handleToggle("skills")}
+                    className="px-4 py-2 rounded-lg border border-gray-700 text-black  hover:text-white transition"
+                  >
+                    + Add
+                  </button>
+                ) : (
+                  <div className="flex items-center">
+                    <input
+                    ref={inputRef}
+                      maxLength={12} 
+                      value={skillInput}
+                      onChange={(e) => setSkillInput(e.target.value)}
+                      className="rounded-md border py-2 border-gray-700  w-26 px-1 text-md text-black"
+                      type="text"
+                    />
+                    <X onClick={()=>handleCancelSkill("skills")} className="text-red-800" />
+                    <Check
+                      onClick={()=>handleAddSkills("skills")}
+                      className="text-green-800"
+                    />
+                  </div>
+                )}
+              </div>
+              <div className="w-8/12 ">
+                <div className="grid grid-cols-4 gap-2">
+                  {formik.values.skills.map((skill,index) => (
+                   <div className="relative   h-12  px-3  flex items-center justify-center " >
+                     <span className="border overflow-x-scroll no-scrollbar px-3 py-1 w-full text-sm border-black whitespace-nowrap  rounded-md text-black flex items-center justify-center ">
+                     {
+                       toTitleCase(skill)
+                     }
+                      <X 
+                      onClick={()=>handleRemove(index,"skills")}
+                      className="absolute top-0 right-0 w-5 h-5 text-white border rounded-full bg-red-800" />
+                    </span>
+                   </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </OutsideClickHandler>
+
+          <OutsideClickHandler
+            onOutsideClick={() => {
+              setToggleState((prev)=>({
+                ...prev,
+                 language:false
+              }));
+            }}
+          >
+            <div className="rounded-lg border-2 flex overflow-y-auto  border-gray-800 bg-gradient-to-tr from-primary/10 to-[#86a8e7] p-6">
+              <div className="w-1/3">
+                <h2 className="mb-4 text-lg font-semibold text-black">
+                  Language
+                </h2>
+
+                {!toggleState.language ? (
+                  <button
+                    onClick={() => handleToggle("language")}
+                    className="px-4 py-2 rounded-lg border border-gray-700 text-black  hover:text-white transition"
+                  >
+                    + Add
+                  </button>
+                ) : (
+                  <div className="flex items-center">
+                    <input
+                    ref={inputRef}
+                      maxLength={12} 
+                      value={languageInput}
+                      onChange={(e) => setLanguageInput(e.target.value)}
+                      className="rounded-md border py-2 border-gray-700  w-26 px-1 text-md text-black"
+                      type="text"
+                    />
+                    <X onClick={()=>handleCancelSkill("language")} className="text-red-800" />
+                    <Check
+                      onClick={()=>handleAddSkills("language")}
+                      className="text-green-800"
+                    />
+                  </div>
+                )}
+              </div>
+              <div className="w-8/12 ">
+                <div className="grid grid-cols-4 gap-2">
+                  {formik.values.languages.map((language,index) => (
+                   <div className="relative   h-12  px-3   flex items-center justify-center " >
+                     <span className="border overflow-x-scroll no-scrollbar px-3 py-1 w-full text-sm border-black whitespace-nowrap  rounded-md text-black flex items-center justify-center ">
+                     
+                      {
+                        toTitleCase(language)
+                      }
+                      <X 
+                      onClick={()=>handleRemove(index,"language")}
+                      className="absolute top-0 right-0 w-5 h-5 text-white border rounded-full bg-red-800" />
+                    </span>
+                   </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </OutsideClickHandler>
         </div>
 
-         <div className="mt-6 rounded-lg border-2 border-gray-800 bg-gradient-to-tr from-primary/10 to-[#86a8e7] p-6">
-          <h2 className="mb-4 text-lg font-semibold text-black">Terms and Conditions</h2>
+        <div className="mt-6 rounded-lg border-2 border-gray-800 bg-gradient-to-tr from-primary/10 to-[#86a8e7] p-6">
+          <h2 className="mb-4 text-lg font-semibold text-black">
+            Terms and Conditions
+          </h2>
           <p className="text-sm text-gray-800 mb-2">
-            By agreeing, you acknowledge that you have read and understood our terms.{" "}
-            <a href="#" className="text-purple-600 underline">Terms and Condition</a>
+            By agreeing, you acknowledge that you have read and understood our
+            terms.{" "}
+            <a href="/terms-conditions" className="text-purple-600 underline">
+              Terms and Condition
+            </a>
           </p>
           <label className="flex items-center gap-2 mb-3">
             <input type="checkbox" className="h-4 w-4" />
-            <span className="font-medium text-black">I agree to the Terms and Conditions</span>
+            <span className="font-medium text-black">
+              I agree to the Terms and Conditions
+            </span>
           </label>
 
           <p className="text-sm text-gray-800 mb-2">
             Your data will be processed in accordance with our privacy policy.{" "}
-            <a href="#" className="text-purple-600 underline">Privacy and Policy</a>
+            <a href="/privacy-policy" className="text-purple-600 underline">
+              Privacy and Policy
+            </a>
           </p>
           <label className="flex items-center gap-2">
             <input type="checkbox" className="h-4 w-4" />
-            <span className="font-medium text-black">I agree to the Privacy Policy</span>
+            <span className="font-medium text-black">
+              I agree to the Privacy Policy
+            </span>
           </label>
         </div>
 
-          <div className="flex justify-end gap-4 mt-6 py-6">
+        <div className="flex justify-center md:justify-end gap-4 mt-6 py-6 ">
           <button className="px-6 py-2 rounded-lg border border-red-900 text-red-800 hover:bg-red-800 hover:text-white transition">
             Discard and Cancel
           </button>
@@ -132,7 +352,6 @@ export default function ExpertProfile() {
             Save and Verify
           </button>
         </div>
-
       </div>
     </div>
   );

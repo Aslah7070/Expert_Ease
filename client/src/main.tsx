@@ -7,7 +7,7 @@ import { store } from './redux/store.ts'
 import SmoothFollower from './components/ui/SmoothFollower.tsx'
 
 createRoot(document.getElementById('root')!).render(
-  // Talkspert 
+
   <StrictMode>
     <Provider store={store}>
       <SmoothFollower/>

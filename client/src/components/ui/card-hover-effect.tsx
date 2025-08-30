@@ -76,11 +76,9 @@ export const HoverEffect = ({
                   <p className="text-xs text-gray-300">Experience</p>
                   <CardDescription className="text-xm font-light">
                     {/* <div className="font-bold relative "> */}
-                      {item.experience}{" "}
-                      {/* <span className="absolute bottom-0 left-2 text-lg">
-                        +
-                      </span>{" "} */}
-                      {/* <span className="ms-4"> year </span> */}
+                      {item.experience}{"+"}
+
+                      <span className="ms-1"> year </span>
                     {/* </div> */}
                   </CardDescription>
                 </div>

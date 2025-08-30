@@ -15,12 +15,12 @@ const Footer = () => {
               <h3 className="text-lg font-semibold text-foreground">{title}</h3>
               <ul className="space-y-3">
                 {links.map(link => (
-                  <li key={link}>
+                  <li key={link?.id}>
                     <a
-                      href="#"
+                      href={link.path}
                       className="text-sm text-muted-foreground hover:text-primary transition-colors"
                     >
-                      {link}
+                      {link.name}
                     </a>
                   </li>
                 ))}

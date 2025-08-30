@@ -101,7 +101,7 @@ const NavBar = () => {
                 className="w-20 bg-transparent"
               />{" "}
               <p className="font-extrabold text-lg menu-item bg-gradient-to-r from-[#0b45b1] via-[#3b70d3] to-green-600 bg-clip-text text-transparent">
-                ExpertEase
+             TalkExperts
               </p>
             </Link>
           </div>
@@ -145,11 +145,6 @@ const NavBar = () => {
             <div className="menu-item bg-transparent"></div>
           </div>
           <div className="md:hidden">
-            {/* <button
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="text-foreground hover:text-primary transition-colors duration-300"
-              aria-label="Toggle menu"
-            > */}
               {isAuthenticated ? (
          
                 <CustomDropdown
@@ -168,50 +163,9 @@ const NavBar = () => {
               ) : (
                 <LogIn onClick={()=>navigate("/login")} />
               )}
-            {/* </button> */}
           </div>
         </div>
       </div>
-
-      {/* <div
-        className={` transition-all duration-300 ease-in-out ${
-          isMenuOpen ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
-        } overflow-hidden`}
-      > */}
-      {/* <div className="px-4 pt-2 pb-3 space-y-3 bg-card">
-          {["Home", "Pricing", "Contact", "About"].map((item) => (
-            <Link
-              key={item}
-              to={item === "Home" ? "/" : `/${item.toLowerCase()}`}
-              className="mobile-menu-item block px-3 py-2 text-foreground hover:text-primary hover:bg-muted  rounded-md transition-colors duration-300"
-            >
-              {item}
-            </Link>
-          ))}
-
-          {!isAuthenticated ? (
-            <Link
-              to="/login"
-              className="mobile-menu-item border border-none  block px-3 py-2 text-foreground hover:text-primary hover:bg-muted rounded-md transition-colors duration-300"
-            >
-              Login
-            </Link>
-          ) : (
-            <button
-          
-              className="mobile-menu-item  block px-3 py-2 text-foreground hover:text-primary hover:bg-muted rounded-md transition-colors duration-300"
-            >
-              Logout
-            </button>
-          )}
-
-
-          
-
-          <div className="mobile-menu-item px-3 py-2"> </div>
-        </div> */}
-
-      {/* </div> */}
 
       <div className="   flex md:hidden px-6  w-full border bg-black   justify-evenly items-center   bottom-0  fixed pt-2 pb-3 ">
         {[
@@ -220,7 +174,6 @@ const NavBar = () => {
             path: "/",
             icon: <Home className="w-8 h-8 text-green-950" />,
           },
-          // { name: "Pricing", path: "/pricing", icon: <DollarSign className="w-5 h-5" /> },
           {
             name: "Contact",
             path: "/contact",

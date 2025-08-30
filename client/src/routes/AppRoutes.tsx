@@ -10,6 +10,9 @@ import ProtectedRoute from './ProtectedRoute'
 import UserRoutes from './UserRoutes'
 import ExpertProfile from '../components/experts/Profile'
 import TermsConditions from '../pages/Terms-Conditions'
+import { PrivacyPolicy } from '../pages/Privacy-policy'
+import RefundPolicey from '../pages/Refund-policy'
+import PricingPolicy from '../pages/Pricing-policy'
 
 const AppRoutes = () => {
   <AuthHydrator/>
@@ -19,7 +22,10 @@ const AppRoutes = () => {
     <Route path='/' element={<Home/>} />
   
     <Route path='/about' element={<About/>} />
-    <Route  path='/terms-plicy' element={<TermsConditions/>} />
+    <Route  path='/privacy-policy' element={<PrivacyPolicy/>} />
+    <Route  path='/refund-policy' element={<RefundPolicey/>} />
+    <Route  path='/terms-conditions' element={<TermsConditions/>} />
+    <Route  path='/pricing-policy' element={<PricingPolicy/>} />
     <Route path='/expert/register'  element={<ExpertProfile/>} />
     </Route>
 
