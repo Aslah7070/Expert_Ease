@@ -15,4 +15,10 @@ export class UserService{
 
     return userData;
   }
+
+  async me(userId:string){
+         const activeUser=await this.userRepository.findByUserId(userId)
+         return activeUser
+
+  }
 }

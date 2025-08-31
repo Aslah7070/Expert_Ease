@@ -76,7 +76,7 @@ const navigate=useNavigate()
           </div>
 
           <div className="flex mb-1">
-            <h2 className="text-xl font-extrabold text-gray-800 text-center">
+            <h2 className="text-xl cursor-pointer font-extrabold text-gray-800 text-center">
               Sign up for{" "}
               <span className="text-primary font-extrabold">ExpertEase</span>
             </h2>
@@ -159,7 +159,7 @@ const navigate=useNavigate()
 
             <button
               type="submit"
-              className="w-full bg-primary text-white py-3 rounded-lg font-semibold hover:bg-indigo-800 focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:ring-offset-1 transition transform hover:scale-105"
+              className="w-full cursor-pointer bg-primary text-white py-3 rounded-lg font-semibold hover:bg-indigo-800 focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:ring-offset-1 transition transform hover:scale-105"
             >
               Register
             </button>
@@ -170,7 +170,7 @@ const navigate=useNavigate()
               rounded={"md"}
               type="submit"
               // disabled={loading}
-              className="flex justify-between mt-1 text-white "
+              className="flex justify-between cursor-pointer mt-1 text-white "
             >
               Continue with Google
               <img src={IMAGES.google} width={20} height={20} alt="google" />

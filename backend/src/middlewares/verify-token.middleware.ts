@@ -13,6 +13,8 @@ export class AuthMiddleware {
   public handle = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     try {
       const authHeader = req.headers.authorization;
+    
+      console.log("Header",authHeader)
 
       if (!authHeader || !authHeader.startsWith("Bearer")) {
         throw createHttpError(HttpStatus.UNAUTHORIZED, HttpResponse.NO_TOKENS);
@@ -23,6 +25,7 @@ export class AuthMiddleware {
         throw createHttpError(HttpStatus.UNAUTHORIZED, HttpResponse.NO_TOKENS);
       }
       const payload = (await this.jwtService.verifyJwtToken(token)) as IPayload;
+        console.log("payload",payload)
       req.headers["x-user-payload"] = JSON.stringify(payload);
 
       next();

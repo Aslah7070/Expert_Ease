@@ -10,6 +10,8 @@ import { userLogin } from "../schemas/user/validations";
 import { AuthController } from "../controllers/auth.controller";
 import { useDispatch, useSelector } from "react-redux";
 import type { RootState } from "../redux/store";
+import { PasswordInput } from "../components/re_usables/passwordInputs";
+import type { ILogin } from "../types/types";
 
 const Login = () => {
   const dispatch = useDispatch();
@@ -18,7 +20,7 @@ const Login = () => {
   const activeUser = useSelector((state: RootState) => state.auth.user);
   console.log(activeUser)
 
-  const formik = useFormik({
+  const formik = useFormik<ILogin>({
     initialValues: {
       email: "",
       password: "",
@@ -109,35 +111,11 @@ const Login = () => {
                 </p>
               )}
             </div>
-
-            <div>
-              <Label
-                htmlFor="password"
-                className="block text-black py-2 font-semibold "
-              >
-                Password
-              </Label>
-              <Input
-                type="password"
-                id="password"
-                name="password"
-                value={formik.values.password}
-                onChange={formik.handleChange}
-                onBlur={formik.handleBlur}
-                className={`w-full px-4 py-1 border ${
-                  formik.touched.password && formik.errors.password
-                    ? "border-red-500"
-                    : "border-gray-300"
-                }  text-black font-bold rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-700 transition`}
-                placeholder="Enter your password"
-              />
-              {formik.touched.password && formik.errors.password && (
-                <p className="text-red-500 text-sm mt-1"></p>
-              )}
-            </div>
+     <PasswordInput<ILogin> label="password" id="password" name="password" formik={formik}  />
+           
             <Button
               type="submit"
-              className="w-full bg-primary text-white py-6 mt-6 flex justify-center rounded-lg font-semibold border hover:border-black focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:ring-offset-1 transition transform hover:scale-105"
+              className="w-full bg-primary cursor-pointer text-white py-6 mt-6 flex justify-center rounded-lg font-semibold border hover:border-black focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:ring-offset-1 transition transform hover:scale-105"
             >
               Login
             </Button>
@@ -147,7 +125,7 @@ const Login = () => {
               rounded={"md"}
               type="button"
               // disabled={loading}
-              className="flex justify-between mt-5 text-white "
+              className="flex justify-between cursor-pointer mt-5 text-white "
             >
               Continue with Google
               <img src={IMAGES.google} width={20} height={20} alt="google" />

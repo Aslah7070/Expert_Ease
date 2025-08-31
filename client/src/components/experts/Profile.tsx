@@ -1,13 +1,30 @@
 import { useFormik } from "formik";
 import { Check, X } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import {  useEffect, useRef, useState } from "react";
 import OutsideClickHandler from "react-outside-click-handler";
 import { toTitleCase } from "../../lib/utils/to-camelCase";
+import { useAppSelector } from "../../redux/hooks/hook";
+import { UserController } from "../../controllers/user/user.controller";
+import { type IUser } from "../../types/types";
 
 
 type Section = "skills" | "language";
 
 export default function ExpertProfile() {
+  const user=useAppSelector((state)=>state.auth.user)
+     console.log("useeid",user.id)
+  const [activeUser,setActiveUser]=useState<IUser|null>(null)
+
+const currentUserDetails=async()=>{
+  console.log("w")
+   const user=await UserController.findUser()
+   console.log("usee",user)
+   setActiveUser(user)
+}
+  useEffect(()=>{
+    if(!user.id)return
+  currentUserDetails()
+  },[user.id])
     const [toggleState, setToggleState] = useState <Record<Section,boolean> >({
     skills: false,
     language: false,
@@ -15,7 +32,7 @@ export default function ExpertProfile() {
   const [skillInput, setSkillInput] = useState("");
   const [languageInput, setLanguageInput] = useState("");
   const inputRef=useRef<HTMLInputElement | null>(null)
-  console.log(toggleState);
+
   const formik = useFormik({
     initialValues: {
       firstName: "",
@@ -108,8 +125,8 @@ const handleRemove=(index:number,key:Section)=>{
           </div>
 
           <div className=" absolute left-5  top-8/12  ml-36 text-black bg-amber-40">
-            <h1 className="text-2xl font-semibold ">Aslah</h1>
-            <p className="text-[#03222c]">aslah.c77@gmail.com</p>
+            <h1 className="text-2xl font-semibold ">{activeUser?.name}</h1>
+            <p className="text-[#03222c]">{activeUser?.email}</p>
           </div>
         </div>
       </div>

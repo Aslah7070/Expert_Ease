@@ -6,8 +6,7 @@ import { AuthService } from "../../services/implementation/auth.service";
 import { setCookie } from "../../utils/cookies.utils";
 import { IPayload } from "../../interfaces/jwt.interface";
 import { IUser } from "../../interfaces/user.interface";
-import { UserService } from "../../services/implementation/user.service";
-import { env } from "../../configs/env.configs";
+import { UserService } from "../../services/implementation/user.service"; 
 @injectable()
 export class AuthController {
   constructor(
@@ -141,8 +140,7 @@ export class AuthController {
   verifyAccessToken:RequestHandler=async(req,res,next)=>{
           const accessToken = req.cookies;
       const refreshToken = req.cookies.refreshToken;
-      console.log("access",accessToken)
-       console.log("refreshToken",refreshToken)
+
          if (!accessToken && !refreshToken) {
         res.status(HttpStatus.UNAUTHORIZED).json({ success: false, message: HttpResponse.NO_TOKENS });
         return;
@@ -162,7 +160,6 @@ export class AuthController {
           }
         }
       }
-       console.log("refreshToken",refreshToken)
       if(!decodedToken&&refreshToken){
         try {
             const refreshResult=await this.authService.refreshTokens(refreshToken)
@@ -194,7 +191,7 @@ export class AuthController {
             res.status(403).json({ success: false, message: 'Invalid role' });
             return;
         }
- console.log("userData",userData)
+
          if (!userData) {
           res.status(404).json({ success: false, message: 'Not found' });
           return;

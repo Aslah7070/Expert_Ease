@@ -20,7 +20,9 @@ export class JwtService implements IJwtService {
 
   public async verifyJwtToken(token: string): Promise<IPayload> {
     const secretKey = env.JWT_ACCESS_SECRET || '';
+    console.log("secret",secretKey)
     const decoded = jwt.verify(token, secretKey) as IPayload;
+      console.log("decoded",decoded)
     return decoded;
   }
 

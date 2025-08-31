@@ -8,6 +8,7 @@ import { ChatbotController } from "../controllers/implementation/chatbot.control
 import { ChatbotService } from "../services/implementation/chatbot.service";
 import { ChatbotRepositories } from "../repositories/implementation/chatbot.repositories";
 import { UserService } from "../services/implementation/user.service";
+import { UserController } from "../controllers/implementation/user.controller";
 
 export function registerContainer(){
 
@@ -17,9 +18,10 @@ export function registerContainer(){
     container.register("AuthService",{useClass:AuthService})
     container.register("UserService",{useClass:UserService})
     container.register("UserRepository",{useClass:UserRepository})
+    container.register("UserController",{useClass:UserController})
     container.register("JwtService",{useClass:JwtService})
     container.register("ChatbotController",{useClass:ChatbotController})
     container.register("ChatbotService",{useClass:ChatbotService})
     container.register("ChatbotRepositories",{useClass:ChatbotRepositories})
       console.log('Dependencies registered.'); 
-}  
+}      

@@ -8,6 +8,7 @@ import { env } from "./configs/env.configs";
 import { errorHandler } from "./middlewares/error.middleware";
 import { auth } from "./routes/index.routes";
 import { chatbot } from "./routes/user/chatbot.routes";
+import { user } from "./routes/user/user.route";
 
 
 
@@ -38,6 +39,7 @@ app.use(express.urlencoded({ limit: '10mb', extended: false }));
 
 app.use("/api/auth",auth)
 app.use("/api/chatbot",chatbot)
+app.use("/api/user",user)
 
 
 
