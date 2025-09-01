@@ -16,16 +16,16 @@ export class UserController{
             const {id}= JSON.parse(req.headers["x-user-payload"] as string)
 
            const activeUser=await this.userService.me(id)
-           console.log("ac",activeUser)
+          
            if(activeUser){
             res.status(HttpStatus.OK).json({success:true,message:"find the user",activeUser})
             return
            }else{
             return res.status(HttpStatus.NOT_FOUND).json({success:false,message:HttpResponse.USER_NOT_FOUND})
             
-           } 
+           }  
 
-            res.send(id)
+
         } catch (error) {
             
         }

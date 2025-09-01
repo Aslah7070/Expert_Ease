@@ -17,7 +17,7 @@ const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
 }) => {
   const [isLoading, setIsLoading] = useState(true);
   const { user, isAuthenticated } = useAppSelector((state) => state.auth);
-  console.log(user);
+  console.log(user,"worked");
   const dispatch = useAppDispatch();
   const location = useLocation();
   const navigate = useNavigate();
@@ -36,12 +36,12 @@ const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
           );
         } else {
           dispatch(logOut());
-          navigate("/login");
+          navigate("/");
         }
       } catch (error) {
         console.error("Token verification failed:", error);
         dispatch(logOut());
-        navigate("/login");
+        navigate("/");
       } finally {
         setIsLoading(false);
       }
@@ -54,14 +54,14 @@ const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
     return (
       <div className="w-full h-screen flex items-center justify-center">
         {/* <ScaleLoader color="rgb(37, 99, 235)" /> */}
-     
+     <h1>hello</h1>
   
       </div>
     );
   }
 
   if (!isAuthenticated) {
-    return <Navigate to="/login" state={{ from: location }} replace />;
+    return <Navigate to="/" state={{ from: location }} replace />;
   }
 
   if (allowedRoles && user && !allowedRoles.includes(user.role)) {

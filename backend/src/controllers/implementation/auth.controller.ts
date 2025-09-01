@@ -119,12 +119,12 @@ export class AuthController {
   };
   logout: RequestHandler = async (req, res, next) => {
     try {
-       const refreshToken = req.cookies.refreshToken;
-       console.log(refreshToken)
-      if(!refreshToken){
-      res.status(404).json({success:false,message:"cookie is not found"})
-      return
-     }
+    //    const refreshToken = req.cookies.refreshToken;
+    //    console.log(refreshToken)
+    //   if(!refreshToken){
+    //   res.status(404).json({success:false,message:"cookie is not found"})
+    //   return
+    //  }
       res.clearCookie('accessToken');
       res.clearCookie('refreshToken');
     

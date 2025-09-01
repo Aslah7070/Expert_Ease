@@ -13,9 +13,6 @@ export class AuthMiddleware {
   public handle = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     try {
       const authHeader = req.headers.authorization;
-    
-      console.log("Header",authHeader)
-
       if (!authHeader || !authHeader.startsWith("Bearer")) {
         throw createHttpError(HttpStatus.UNAUTHORIZED, HttpResponse.NO_TOKENS);
       }

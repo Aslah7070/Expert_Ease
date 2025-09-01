@@ -18,7 +18,7 @@ export interface IExpert extends Document {
   location?: string;
   experience: number;
   about?: string;
-
+bannerImage:string
   skills: string[];
   languages: string[];
 

@@ -14,15 +14,15 @@ export class JwtService implements IJwtService {
       id:data._id
     };
 
-    const token = jwt.sign(payload, secretKey, { expiresIn: '3d' });
+    const token = jwt.sign(payload, secretKey, { expiresIn: '1d' });
     return token;
   }
 
   public async verifyJwtToken(token: string): Promise<IPayload> {
     const secretKey = env.JWT_ACCESS_SECRET || '';
-    console.log("secret",secretKey)
+
     const decoded = jwt.verify(token, secretKey) as IPayload;
-      console.log("decoded",decoded)
+ 
     return decoded;
   }
 

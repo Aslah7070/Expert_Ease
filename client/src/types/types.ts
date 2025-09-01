@@ -22,7 +22,19 @@ export interface IUser{
   resetToken?: string;    
   resetTokenExpiry?: string
 }
-
+export interface IExpertSignUp{
+     firstName:string,
+      lastName: string,
+      phone:string,
+      profession:string,
+      location:string,
+      experience:string,
+      about:string,
+      skills:string[],
+      languages:string[],
+      termsVersion:string,
+      privacyVersion:string,
+}
 export interface DecodedToken {
   id: string;
   name: string;

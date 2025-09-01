@@ -10,24 +10,30 @@ export class ExpertService{
        @inject("ExportRepository") private expertRepository:ExpertRepository
     ){}
 
-     async signUpExpert(ExpertData:IExpert){
-        return await this.expertRepository.create({
+     async signUpExpert(ExpertData:IExpert,files: { [fieldname: string]: Express.Multer.File[] }){
+
+    const skills = ExpertData.skills 
+      const languages = ExpertData.languages
+
+
+      const profileImage = files?.profileImage?.[0]?.path || null;
+      const bannerImage = files?.bannerImage?.[0]?.path || null;
+
+        return await this.expertRepository.createExpert({
                firstName:ExpertData.firstName,
                lastName:ExpertData.lastName,
                phone:ExpertData.phone,
-               profileImage:ExpertData.profileImage,
+               profileImage:profileImage||"",
+               bannerImage:bannerImage||"",
                profession:ExpertData.profession,
                location:ExpertData.location,
                experience:ExpertData.experience,
                about:ExpertData.about,
-               skills:ExpertData.skills,
-               languages:ExpertData.languages,
+               skills:skills,
+               languages:languages,
                termsVersion:ExpertData.termsVersion,
                privacyVersion:ExpertData.privacyVersion,
                agreedAt:ExpertData.agreedAt
-
-
-
 
 
         })
