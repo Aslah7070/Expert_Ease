@@ -13,13 +13,17 @@ export class AuthMiddleware {
   public handle = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     try {
       const authHeader = req.headers.authorization;
+          console.log("auth",authHeader)
       if (!authHeader || !authHeader.startsWith("Bearer")) {
-        throw createHttpError(HttpStatus.UNAUTHORIZED, HttpResponse.NO_TOKENS);
+  return next(createHttpError(HttpStatus.UNAUTHORIZED, HttpResponse.NO_TOKENS));
       }
+       
 
       const token = authHeader.split(" ")[1];
-      if (!token) {
-        throw createHttpError(HttpStatus.UNAUTHORIZED, HttpResponse.NO_TOKENS);
+      if (!token) { 
+     
+  return next(createHttpError(HttpStatus.UNAUTHORIZED, HttpResponse.NO_TOKENS));
+
       }
       const payload = (await this.jwtService.verifyJwtToken(token)) as IPayload;
         console.log("payload",payload)
@@ -28,10 +32,10 @@ export class AuthMiddleware {
       next();
     } catch (err: any) {
       if (err.name === "TokenExpiredError") {
-        throw createHttpError(HttpStatus.UNAUTHORIZED, HttpResponse.INVALID_TOKEN);
-      } else {
-        throw createHttpError(HttpStatus.FORBIDDEN, HttpResponse.INVALID_TOKEN);
-      }
+      return next(createHttpError(HttpStatus.UNAUTHORIZED, HttpResponse.INVALID_TOKEN));
+    } else {
+      return next(createHttpError(HttpStatus.FORBIDDEN, HttpResponse.INVALID_TOKEN));
+    }
     }
   };
 }

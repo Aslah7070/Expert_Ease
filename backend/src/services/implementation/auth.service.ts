@@ -168,6 +168,7 @@ export class AuthService {
     }
   }
 
+
   
   async refreshTokens(refreshToken: string): Promise<{
     accessToken: string;
@@ -194,6 +195,38 @@ export class AuthService {
       throw error;
     }
   }
+
+
+  //     async refreshAccessToken( token: string) {
+
+  //       if (!token) {
+  //           throw createHttpError(HttpStatus.NOT_FOUND, HttpResponse.NO_TOKENS);
+  //       }
+
+  //      const decoded = await this.jwtService.verifyJwtToken(token);
+  //       if (!decoded) {
+  //           throw createHttpError(HttpStatus.NO_CONTENT, HttpResponse.INVALID_TOKEN);
+  //       }
+
+  // const newAccessToken = await this.jwtService.generateAccessToken({
+  //       email: decoded.email,
+  //       role: decoded.role,
+  //       password:decoded.password,
+  //       _id:decoded._id
+  //     });
+  //  const newRefreshToken=await this.jwtService.generateRefreshToken({
+  //    email: decoded.email,
+  //       role: decoded.role,
+  //       password:decoded.password,
+  //       _id:decoded._id
+  //  })
+     
+  //    return {
+  //       accessToken: newAccessToken,
+  //       refreshToken: newRefreshToken,
+  //     };
+
+  //   }
 
 
 }

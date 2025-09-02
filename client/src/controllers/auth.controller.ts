@@ -15,7 +15,7 @@ export class AuthController {
     try {
       const response = await AuthService.login(email, password, userType);
       if (response.success) {
-      
+           
         const { accessToken,user} = response;
         const {role}=user
         
@@ -38,6 +38,7 @@ export class AuthController {
   }
   static async userSignUp(signupData:ISignUp,dispatch: AppDispatch,navigate: NavigateFunction){
        const response=await AuthService.signUp(signupData)
+  
        if(response.success){
          const { accessToken,user} = response;
         

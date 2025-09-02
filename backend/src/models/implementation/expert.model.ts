@@ -4,7 +4,7 @@ import { IExpert } from "../../interfaces/expert.interface";
 export const ExpertSchema = new Schema<IExpert>(
   {
     email: { type: String, required: true },
-    password: { type: String, required: true },
+    // password: { type: String, required: true },
 
     firstName: {type:String,required:true},
     lastName: {type:String},
@@ -20,12 +20,10 @@ export const ExpertSchema = new Schema<IExpert>(
     languages: [String],
 
  
-    termsVersion: { type: String, required: true },
-    privacyVersion: { type: String, required: true },
-    agreedAt: { type: Date, default: Date.now },
-
-
-    isVerified: { type: Boolean, default: false },
+  termsVersion: { type: String, required: true, default: "1.0.0" },
+privacyVersion: { type: String, required: true, default: "1.0.0" },
+agreedAt: { type: Date, default: Date.now },
+isVerified: { type: Boolean, default: false },
   },
   { timestamps: true }
 );

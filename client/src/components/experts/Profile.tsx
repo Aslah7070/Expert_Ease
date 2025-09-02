@@ -5,7 +5,7 @@ import OutsideClickHandler from "react-outside-click-handler";
 import { toTitleCase } from "../../lib/utils/to-camelCase";
 import { useAppSelector } from "../../redux/hooks/hook";
 import { UserController } from "../../controllers/user/user.controller";
-import { type IUser } from "../../types/types";
+import {  type IExpertSignUp, type IUser } from "../../types/types";
 import { ExpertController } from "../../controllers/expert/expert.controller";
 import { expertValidationSchema } from "../../schemas/experts/experts";
 import { toast } from "react-toastify";
@@ -26,10 +26,12 @@ const [privacyAccepted, setPrivacyAccepted] = useState(false);
     const user = await UserController.findUser();
     setActiveUser(user);
   };
+  console.log("active",activeUser)
+  console.log("user",user)
   useEffect(() => {
-    if (!user.id) return;
+    if (!user._id) return;
     currentUserDetails();
-  }, [user.id]);
+  }, [user._id]);
   const [toggleState, setToggleState] = useState<Record<Section, boolean>>({
     skills: false,
     language: false,
@@ -38,7 +40,7 @@ const [privacyAccepted, setPrivacyAccepted] = useState(false);
   const [languageInput, setLanguageInput] = useState("");
   const inputRef = useRef<HTMLInputElement | null>(null);
 
-  const formik = useFormik({
+  const formik = useFormik<IExpertSignUp>({
     initialValues: {
       firstName: "",
       lastName: "",
@@ -56,7 +58,8 @@ const [privacyAccepted, setPrivacyAccepted] = useState(false);
     validationSchema: expertValidationSchema,
     onSubmit: async(values) => {
       if(!profileFile){
-        toast.warn("Profile Image is required")
+        toast.error("Profile Image is required")
+        return
       }
       alert("success")
     await ExpertController.expertAccount(values,profileFile,bannerFile)

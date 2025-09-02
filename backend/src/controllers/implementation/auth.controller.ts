@@ -47,14 +47,8 @@ export class AuthController {
       const { email, password, type } = req.body;
     const loginResponse = await this.authService.login(email, password, type);
     console.log("login",loginResponse)
-    if (loginResponse) {
-        if(loginResponse.refreshToken){
-        
-          
+    if (loginResponse&&loginResponse.accessToken) {
           setCookie(res,loginResponse.refreshToken)
-        }
-
-
       res.status(HttpStatus.OK).json({
         success: true,
         message: HttpResponse.LOGIN_SUCCESS,
@@ -155,7 +149,7 @@ export class AuthController {
           if (!refreshToken) {
             res
               .status(HttpStatus.UNAUTHORIZED)
-              .json({ success: false, message: HttpResponse.INVALID_TOKEN });
+              .json({ success: false, message: HttpResponse.INVALID_REFRESH });
             return;
           }
         }
@@ -178,11 +172,12 @@ export class AuthController {
           .status(HttpStatus.UNAUTHORIZED)
           .json({ success: false, message: HttpResponse.AUTH_FAILED });
         return;
-      }
+      } 
 
 
       try {
         let userData:IUser|null
+       console.log("decoded",decodedToken)
         switch(decodedToken.role){
           case "CLIENT":  
             userData=await this.userService.getUserByEmail(decodedToken.email)
@@ -193,6 +188,7 @@ export class AuthController {
         }
 
          if (!userData) {
+          console.log("notee")
           res.status(404).json({ success: false, message: 'Not found' });
           return;
         }
@@ -201,8 +197,26 @@ export class AuthController {
              user:userData,
         });
       } catch (error) {
-        
+        console.log(error)
       }
 
   }
+
+
+
+       refreshAccessToken:RequestHandler=async(req,res,next)=>{
+        try {
+            const {refreshToken} = req.cookies;
+  let decodedToken: IPayload | null = null;
+      let newAccessToken: string | null = null;
+            const refreshResult = await this.authService.refreshTokens(refreshToken);
+       newAccessToken=refreshResult.accessToken
+            decodedToken=refreshResult.decodedToken
+            // setCookie(res, newAccessToken)
+
+            res.status(HttpStatus.OK).json({accessToken: newAccessToken});
+        } catch (error) {
+            next(error)
+        }
+    }
 }

@@ -11,7 +11,7 @@ export class JwtService implements IJwtService {
       email: data.email,
       role: data.role,
       password: data.password,
-      id:data._id
+      _id:data._id
     };
 
     const token = jwt.sign(payload, secretKey, { expiresIn: '1d' });
@@ -31,10 +31,10 @@ export class JwtService implements IJwtService {
       email: data.email,
       role: data.role,
      password: data.password,
-     id:data._id
+     _id:data._id
     };
     return jwt.sign(payload, env.JWT_ACCESS_SECRET || '', {
-      expiresIn: '15m',
+      expiresIn: '2m',
     });
   }
 }

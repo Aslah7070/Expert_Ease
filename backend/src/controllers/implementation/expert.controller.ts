@@ -3,6 +3,7 @@ import { ExpertService } from "../../services/implementation/expert.service";
 import { RequestHandler } from "express";
 import { HttpStatus } from "../../constants/http.status";
 import { HttpResponse } from "../../constants/http.response";
+import { S3MulterFile } from "../../interfaces/multer";
 
 
 @injectable()
@@ -11,11 +12,19 @@ export class ExpertController{
         @inject("ExpertService") private expertService:ExpertService){}
 
                 registerExpert:RequestHandler=async(req,res,next)=>{
+
+             try {
+                       const {_id}=JSON.parse(req.headers["x-user-payload"] as string)
+                       console.log(_id,"id")
+                       if(!_id){
+                        return res.status(HttpStatus.NOT_FOUND).json({success:false,message:HttpResponse.UNAUTHORIZED_ACCESS})
+                       }
             const datas= req.body
+            console.log(datas)
                   const files = req.files as {
-        [fieldname: string]: Express.Multer.File[];
+        [fieldname: string]:S3MulterFile[];
       };
-            const regsteredExpert=await this.expertService.signUpExpert(datas,files)
+            const regsteredExpert=await this.expertService.signUpExpert(datas,files,_id)
                 if(regsteredExpert){
                         res.status(HttpStatus.OK).json({success:true,message:"find the user",regsteredExpert})
                         return
@@ -23,6 +32,9 @@ export class ExpertController{
                         return res.status(HttpStatus.NOT_FOUND).json({success:false,message:HttpResponse.USER_NOT_FOUND})
                         
                        }  
+             } catch (error) {
+                console.log(error)
+             }
         }
 
 

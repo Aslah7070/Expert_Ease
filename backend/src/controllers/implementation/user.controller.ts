@@ -13,10 +13,10 @@ export class UserController{
 
         try {
 
-            const {id}= JSON.parse(req.headers["x-user-payload"] as string)
-
-           const activeUser=await this.userService.me(id)
-          
+            const {_id}= JSON.parse(req.headers["x-user-payload"] as string)
+console.log("acctt",_id)
+           const activeUser=await this.userService.me(_id)
+          console.log("acctt",activeUser)
            if(activeUser){
             res.status(HttpStatus.OK).json({success:true,message:"find the user",activeUser})
             return

@@ -9,10 +9,11 @@ import { errorHandler } from "./middlewares/error.middleware";
 import { auth } from "./routes/index.routes";
 import { chatbot } from "./routes/user/chatbot.routes";
 import { user } from "./routes/user/user.route";
+import { expert } from "./routes/expert/expert.routes";
 
 
 
-
+  
 dotenv.config();
 const allowedOrigins = [
   env.CLIENT_ORIGIN,
@@ -40,6 +41,7 @@ app.use(express.urlencoded({ limit: '10mb', extended: false }));
 app.use("/api/auth",auth)
 app.use("/api/chatbot",chatbot)
 app.use("/api/user",user)
+app.use("/api/expert",expert)
 
 
 

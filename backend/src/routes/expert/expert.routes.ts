@@ -1,0 +1,26 @@
+
+
+
+import express from "express"
+import { container } from "tsyringe"
+import { ExpertController } from "../../controllers/implementation/expert.controller"
+import { AuthMiddleware } from "../../middlewares/verify-token.middleware"
+import { JwtService } from "../../services/implementation/jwt.service"
+import { upload } from "../../middlewares/file.middleware"
+const expert =express.Router()
+
+const expertController=container.resolve<ExpertController>("ExpertController")
+const authMiddleware = new AuthMiddleware(new JwtService());
+expert.use(authMiddleware.handle)
+expert.post(
+  "/create",
+  upload.fields([
+    { name: "profileImage", maxCount: 1 },
+    { name: "bannerImage", maxCount: 1 },
+  ]),
+  expertController.registerExpert
+);
+
+
+
+export {expert}

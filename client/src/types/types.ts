@@ -34,9 +34,11 @@ export interface IExpertSignUp{
       languages:string[],
       termsVersion:string,
       privacyVersion:string,
+      profileFile:File|null
+      bannerFile?:File
 }
 export interface DecodedToken {
-  id: string;
+  _id: string;
   name: string;
   role: string;
 }

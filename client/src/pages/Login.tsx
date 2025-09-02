@@ -8,17 +8,14 @@ import { Button } from "../components/ui/Button";
 import { useFormik } from "formik";
 import { userLogin } from "../schemas/user/validations";
 import { AuthController } from "../controllers/auth.controller";
-import { useDispatch, useSelector } from "react-redux";
-import type { RootState } from "../redux/store";
+import { useDispatch } from "react-redux";
+
 import { PasswordInput } from "../components/re_usables/passwordInputs";
 import type { ILogin } from "../types/types";
 
 const Login = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
-
-  const activeUser = useSelector((state: RootState) => state.auth.user);
-  console.log(activeUser)
 
   const formik = useFormik<ILogin>({
     initialValues: {

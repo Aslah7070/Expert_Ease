@@ -1,3 +1,6 @@
+
+import dotenv from "dotenv";
+dotenv.config();
 export const env = {
   get PORT() {
     return process.env.PORT;
@@ -38,5 +41,17 @@ export const env = {
   },
   get MODEL_TO_USER(){
     return process.env.MODEL_TO_USER
+  },
+    get AWS_REGION(){
+    return process.env.AWS_REGION
+  },
+    get AWS_ACCESS_KEY_ID(){
+    return process.env.AWS_ACCESS_KEY_ID
+  },
+    get AWS_SECRET_ACCESS_KEY(){
+    return process.env.AWS_SECRET_ACCESS_KEY
+  },
+    get S3_BUCKET_NAME(){
+    return process.env.S3_BUCKET_NAME
   }
 };

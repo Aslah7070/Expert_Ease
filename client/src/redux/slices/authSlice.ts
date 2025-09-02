@@ -1,7 +1,7 @@
 import { createSlice } from "@reduxjs/toolkit";
-import Cookies from "js-cookie";
 import type { DecodedToken } from "../../types/types";
 import { decodeToken, TokenUtils } from "../../lib/utils/token.utils";
+import Cookies from "js-cookie"
 // interface User {
 //   email: string;
 //   role: string;
@@ -21,20 +21,25 @@ const initialState: AuthState = {
   isAuthenticated:!!TokenUtils.getToken(),
   loading: false,
 };
-
+console.log("tok",TokenUtils.getToken())
 export const authSlice=createSlice({
         name:"auth",
         initialState,
+
         reducers:{
             setUser:(state,action)=>{
+              console.log("A",action)
                 state.user=action.payload.user
-                state.accessToken=action.payload.accessToken
+                if(action.payload?.accessToken){
+              state.accessToken=action.payload?.accessToken
+                }
+               
                 state.isAuthenticated=!!action.payload
                 TokenUtils.setToken(action.payload?.accessToken)
 
             },
             logOut:(state)=>{
-                state.user={ id: '', name: '', role: '' };
+                state.user={ _id: '', name: '', role: '' };
                 state.isAuthenticated=false
                 TokenUtils.removeToken()
                 // window.location.href = '/'; 
@@ -48,7 +53,7 @@ export const authSlice=createSlice({
           state.user = user ? JSON.parse(user) : null;
         } else {
           state.accessToken  = null;
-          state.user = { id: '', name: '', role: '' };
+          state.user = { _id: '', name: '', role: '' };
         }
       }else{
         return state; // If not in browser, return current state

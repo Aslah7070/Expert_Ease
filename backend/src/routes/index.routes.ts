@@ -17,6 +17,6 @@ auth.post('/login', authController.login);
 auth.post('/forgotPassword', authController.forgotPassword);
 auth.post('/resetPassword', authController.resetPassword);
 auth.post('/logout', authController.logout);
-
+auth.post("/refresh-token",authController.refreshAccessToken)
 auth.get('/verify-token', authController.verifyAccessToken);
 export  {auth} 

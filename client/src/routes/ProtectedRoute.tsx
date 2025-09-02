@@ -12,7 +12,7 @@ interface ProtectedRouteProps {
 }
 
 const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
-  children,
+  children, 
   allowedRoles,
 }) => {
   const [isLoading, setIsLoading] = useState(true);
@@ -30,13 +30,14 @@ const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
         // return <h1>afdfsd</h1>
 
         if (response.data.success) {
-          const {user,accessToken}=response.data
+          const {user}=response.data
+
           dispatch(
-            setUser({user,accessToken})
+            setUser({user})
           );
         } else {
           dispatch(logOut());
-          navigate("/");
+          navigate("/"); 
         }
       } catch (error) {
         console.error("Token verification failed:", error);

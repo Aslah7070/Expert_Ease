@@ -9,7 +9,7 @@ export class UserService{
       try {
          console.log("response")
           const response=await axiosInstance.get("/user")
-          console.log(response)
+          console.log("use",response)
         return response.data
       } catch (error) {
         console.log(error)

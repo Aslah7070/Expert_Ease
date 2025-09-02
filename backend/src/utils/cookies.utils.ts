@@ -12,7 +12,7 @@ console.log("cookie ",env.NODE_ENV=="PRODUCTION")
     });
 }
 
-export function deleteCookie(res: Response) {
+export function deleteCookie(res: Response) { 
     res.clearCookie('refreshToken', {
         httpOnly: true,
         secure: process.env.NODE_ENV === 'PRODUCTION',
