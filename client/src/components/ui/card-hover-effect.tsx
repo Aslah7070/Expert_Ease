@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
 import { toTitleCase } from "../../lib/utils/to-camelCase";
 import { CircleArrowDown } from "lucide-react";
+import { Link } from "react-router-dom";
 
 export const HoverEffect = ({
   items,
@@ -29,8 +30,8 @@ export const HoverEffect = ({
       )}
     >
       {items.map((item, idx) => (
-        <a
-          //   href={item?.link}
+        <Link
+          to={`/user/expert/${item.id}`}
           key={item?.id}
           className="relative group  block p-2 h-full w-full"
           onMouseEnter={() => setHoveredIndex(idx)}
@@ -75,11 +76,11 @@ export const HoverEffect = ({
                 <div className="text-center  ">
                   <p className="text-xs text-gray-300">Experience</p>
                   <CardDescription className="text-xm font-light">
-                    {/* <div className="font-bold relative "> */}
+                   
                       {item.experience}{"+"}
 
                       <span className="ms-1"> year </span>
-                    {/* </div> */}
+               
                   </CardDescription>
                 </div>
                 <div className=" p-1">
@@ -88,7 +89,7 @@ export const HoverEffect = ({
               </div>
             </div>
           </Card>
-        </a>
+        </Link>
       ))}
     </div>
   );

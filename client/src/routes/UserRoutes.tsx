@@ -3,6 +3,7 @@ import { Route, Routes } from "react-router-dom"
 import Home from "../pages/Home"
 import ListExperts from "../components/user/ListExperts"
 import UserLayout from "../components/user/UserLayout"
+import ExpertDetails from "../components/experts/ExpertDetails"
 
 
 
@@ -12,6 +13,7 @@ const UserRoutes = () => {
    <Route element={<UserLayout/>} >
    <Route  path="/" element={<Home/>} />
     <Route  path="/experts" element={<ListExperts/>} />
+    <Route  path="/expert/:id" element={<ExpertDetails/>} />
    </Route>
  
  </Routes>

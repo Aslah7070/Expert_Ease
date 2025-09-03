@@ -20,6 +20,7 @@ expert.post(
   ]),
   expertController.registerExpert
 );
+expert.get("/:id",expertController.findExpertById)
 
 
 

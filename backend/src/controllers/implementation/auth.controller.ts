@@ -41,7 +41,8 @@ export class AuthController {
     } catch (error) {
       next(error);
     }
-  };
+  }
+  
   login: RequestHandler = async (req, res, next) => {
     try {
       const { email, password, type } = req.body;
@@ -201,9 +202,6 @@ export class AuthController {
       }
 
   }
-
-
-
        refreshAccessToken:RequestHandler=async(req,res,next)=>{
         try {
             const {refreshToken} = req.cookies;

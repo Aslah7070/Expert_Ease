@@ -34,4 +34,14 @@ Object.keys(values).forEach((key) => {
       console.log(error);
     }
   }
+
+  static async findExpert(id:string){
+      try {
+         const response=await ExpertService.findExpertById(id)
+         console.log(response)
+         return response.expert
+      } catch (error) {
+        console.log(error)
+      }
+  }
 }

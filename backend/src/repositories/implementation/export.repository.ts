@@ -17,4 +17,7 @@ export class ExpertRepository extends BaseRepository<IExpert> implements IExpert
     async createExpert(expertData:Partial<IExpert>){
       return await this.create(expertData)
     }
+
+    
+   
 }

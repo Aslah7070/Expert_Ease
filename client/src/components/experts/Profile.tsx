@@ -29,9 +29,9 @@ const [privacyAccepted, setPrivacyAccepted] = useState(false);
   console.log("active",activeUser)
   console.log("user",user)
   useEffect(() => {
-    if (!user._id) return;
+    if (!user?._id) return;
     currentUserDetails();
-  }, [user._id]);
+  }, [user]);
   const [toggleState, setToggleState] = useState<Record<Section, boolean>>({
     skills: false,
     language: false,

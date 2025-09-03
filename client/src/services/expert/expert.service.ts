@@ -19,4 +19,12 @@ export class ExpertService{
          handleApiError(error)
       }
     }
+    static async findExpertById(id:string){
+      try {
+           const response=await axiosInstance.get(`/expert/${id}`)
+           return response.data
+      } catch (error) {
+        handleApiError(error)
+      }
+    }
 }

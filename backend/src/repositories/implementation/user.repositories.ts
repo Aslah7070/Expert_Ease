@@ -36,7 +36,13 @@ export class UserRepository
     }
   }
 
+
   async findByUserId(userId:string):Promise<IUser|null>{
     return await this.findById(userId)
+  }
+
+  
+  async findUpdateByUserId(userId:string,data:Partial<IUser>):Promise<IUser|null>{
+    return await this.update(userId,data)
   }
 }
