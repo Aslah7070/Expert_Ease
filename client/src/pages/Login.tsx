@@ -58,14 +58,6 @@ const Login = () => {
 
         <div className="flex-1 flex flex-col  md:bg-[#86a8e7] justify-center p-8">
              <Link className="flex flex-col items-start" to="/">
-              {/* <img
-                src={IMAGES.ExpertEase_Logo}
-                alt=""
-                className="w-16 h-12 bg-transparent"
-              />{" "} */}
-              {/* <p className="font-extrabold text-lg menu-item bg-gradient-to-r from-[#0b45b1] via-[#3b70d3] to-green-600 bg-clip-text text-transparent">
-                ExpertEase
-              </p> */}
             </Link>
           <div className="flex mb-2">
             <h2 className="text-xl font-extrabold text-gray-800 text-center">

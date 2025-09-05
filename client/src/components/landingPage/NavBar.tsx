@@ -87,8 +87,8 @@ const NavBar = () => {
     <nav
       className={`fixed w-screen z-50 transition-all duration-300   ${
         isScrolled
-          ? "bg-gradient-to-b from-[#86a8e7] via-[#86a8e7] to-[#b8c9d2] "
-          : "bg-transparent "
+          ? "bg-[#f5f5f3]"
+          : " "
       }`}
     >
       <div ref={navRef} className="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8 ">

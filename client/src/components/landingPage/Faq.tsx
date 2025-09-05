@@ -8,7 +8,7 @@ import {
 import { accordionData } from "../../constants/faqs.constants";
 export function Faqs() {
   return (
-    <div className="w-full h-screen flex justify-center items-center bg-gradient-to-tr from-[#034e80dd] to-[#74a3c3dd]">
+    <div className="w-full h-screen flex justify-center items-center bg-gradient-to-tr from-primary/10 to-primary/30">
       <Accordion
         type="single"
         collapsible
