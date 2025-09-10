@@ -52,7 +52,9 @@ const languages = ExpertData.languages
   async findExpertById(id:string){
  try {
         const expert=await this.expertRepository.findById(id)
+        console.log("er",expert)
           if(!expert) return null
+          
           return expert
  } catch (error) {
    console.log(error)

@@ -1,3 +1,4 @@
+
 import { cn } from "../../lib/utils/cn.utils";
 import { AnimatePresence, motion } from "motion/react";
 
@@ -5,6 +6,7 @@ import { useState } from "react";
 import { toTitleCase } from "../../lib/utils/to-camelCase";
 import { CircleArrowDown } from "lucide-react";
 import { Link } from "react-router-dom";
+import { HoverEffectSkeleton } from "../skeltens/ExpertList";
 
 export const HoverEffect = ({
   items,
@@ -21,7 +23,13 @@ export const HoverEffect = ({
   className?: string;
 }) => {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
-
+  const [loading]=useState(false)
+  if(loading) return (
+    <div>
+      <HoverEffectSkeleton/>
+      <HoverEffectSkeleton/>
+    </div>
+  )
   return (
     <div
       className={cn(

@@ -75,7 +75,7 @@ const NavBar = () => {
             await AuthController.logout(dispatch,navigate)
             break;
           case "Profile":
-            navigate("/profile");
+            navigate("/user/profile");
             break;
           // eslint-disable-next-line @typescript-eslint/no-unused-expressions
           default: null

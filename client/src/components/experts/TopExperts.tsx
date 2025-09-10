@@ -5,7 +5,10 @@ import { useNavigate } from "react-router-dom";
 
 
 const TopExperts = () => {
-  const navigate=useNavigate()
+  
+   const navigate=useNavigate()
+
+ 
   return (
     <div className="bg-[#77a0ed] py-12">
       <div className="max-w-7xl mx-auto  px-8 text-center">

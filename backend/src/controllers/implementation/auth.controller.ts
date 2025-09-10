@@ -135,6 +135,7 @@ export class AuthController {
   verifyAccessToken:RequestHandler=async(req,res,next)=>{
           const accessToken = req.cookies;
       const refreshToken = req.cookies.refreshToken;
+      console.log("token endu",refreshToken)
 
          if (!accessToken && !refreshToken) {
         res.status(HttpStatus.UNAUTHORIZED).json({ success: false, message: HttpResponse.NO_TOKENS });
@@ -211,7 +212,7 @@ export class AuthController {
        newAccessToken=refreshResult.accessToken
             decodedToken=refreshResult.decodedToken
             // setCookie(res, newAccessToken)
-
+          
             res.status(HttpStatus.OK).json({accessToken: newAccessToken});
         } catch (error) {
             next(error)

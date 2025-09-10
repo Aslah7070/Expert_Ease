@@ -24,7 +24,7 @@ export const PasswordInput = <T,>({ label, id, name, formik }:PasswordInputProps
           value={formik.values[name] as string}
           onChange={formik.handleChange}
           onBlur={formik.handleBlur}
-          className="w-full px-4 py-2 mt-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-700 transition"
+          className="w-full px-4 py-2 mt-2 border border-gray-300  text-black rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-700 transition"
           placeholder={`Enter your ${label.toLowerCase()}`}
         />
         <button

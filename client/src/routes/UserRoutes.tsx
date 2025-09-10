@@ -4,6 +4,7 @@ import Home from "../pages/Home"
 import ListExperts from "../components/user/ListExperts"
 import UserLayout from "../components/user/UserLayout"
 import ExpertDetails from "../components/experts/ExpertDetails"
+import UserProfile from "../components/user/UserProfile"
 
 
 
@@ -14,6 +15,7 @@ const UserRoutes = () => {
    <Route  path="/" element={<Home/>} />
     <Route  path="/experts" element={<ListExperts/>} />
     <Route  path="/expert/:id" element={<ExpertDetails/>} />
+    <Route  path="/profile" element={<UserProfile/>} />
    </Route>
  
  </Routes>

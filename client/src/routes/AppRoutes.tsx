@@ -13,6 +13,7 @@ import TermsConditions from '../pages/Terms-Conditions'
 import { PrivacyPolicy } from '../pages/Privacy-policy'
 import RefundPolicey from '../pages/Refund-policy'
 import PricingPolicy from '../pages/Pricing-policy'
+import FeedbackPolicy from '../pages/Feedback-policy'
 
 const AppRoutes = () => {
   <AuthHydrator/>
@@ -27,6 +28,7 @@ const AppRoutes = () => {
     <Route  path='/refund-policy' element={<RefundPolicey/>} />
     <Route  path='/terms-conditions' element={<TermsConditions/>} />
     <Route  path='/pricing-policy' element={<PricingPolicy/>} />
+    <Route  path='/feedback-policy' element={<FeedbackPolicy/>} />
     <Route path='/expert/register'  element={<ExpertProfile/>} />
     </Route>
 

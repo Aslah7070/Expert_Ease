@@ -15,6 +15,7 @@ interface Testimonial {
     CarouselItem,
   } from "../ui/Carousel";
   import Autoplay from "embla-carousel-autoplay";
+import { AnimatedModalDemo } from "../re_usables/animatedModal";
   
   const testimonials: Testimonial[] = [
     {
@@ -105,6 +106,7 @@ interface Testimonial {
   Hear from our valued clients who have experienced the impact of our services firsthand. 
   Their feedback inspires us to keep delivering excellence every day. 
 </p>
+<AnimatedModalDemo/>
         <div className="max-w-[80rem] mx-auto px-4">
           <div className="space-y-6">
       
