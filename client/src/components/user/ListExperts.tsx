@@ -3,6 +3,7 @@ import { ButtonToolbar } from "rsuite";
 import { HoverEffect } from "../ui/card-hover-effect";
 import { projects } from "../../constants/fillers.constants";
 import FilterDropdown from "../re_usables/FilterDropDown";
+import { PaginationDemo } from "../re_usables/PaginationUi";
 
 const ListExperts = () => {
   const professions = [
@@ -58,6 +59,7 @@ const ListExperts = () => {
           </ButtonToolbar>
         </div>
         <HoverEffect items={projects} />
+        <PaginationDemo/>
 
       </div>
     </div>

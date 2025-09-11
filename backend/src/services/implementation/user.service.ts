@@ -11,7 +11,7 @@ export class UserService{
 
   async getUserByEmail(email: string): Promise< IUser| null> {
     const userData = await this.userRepository.findByEmail(email);
-    console.log(userData)
+  
 
     return userData;
   }

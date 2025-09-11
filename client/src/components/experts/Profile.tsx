@@ -9,6 +9,7 @@ import {  type IExpertSignUp, type IUser } from "../../types/types";
 import { ExpertController } from "../../controllers/expert/expert.controller";
 import { expertValidationSchema } from "../../schemas/experts/experts";
 import { toast } from "react-toastify";
+import ApprovalPage from "./ApprovExpert";
 
 type Section = "skills" | "language";
 
@@ -155,6 +156,10 @@ const [privacyAccepted, setPrivacyAccepted] = useState(false);
       if (bannerPreview) URL.revokeObjectURL(bannerPreview);
     };
   }, [profilePreview, bannerPreview]);
+
+
+     if(user.expertId)return<ApprovalPage/>
+
 
   return (
     <div className="min-h-screen relative bg-gradient-to-tr from-primary/10 to-[#86a8e7] text-white px-5 md:px-20 pt-32   space-y-5">

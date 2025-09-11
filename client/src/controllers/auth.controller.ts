@@ -24,9 +24,9 @@ export class AuthController {
         const roleRoutes = {
           ADMIN: "/admin",
           CLIENT: "/user",
-          EXPERTS: "/expert",
+          DEV: "/expert",
         };
-
+console.log("hello",role)
         const route = roleRoutes[role as keyof typeof roleRoutes];
         console.log("hello",route)
         navigate(route);

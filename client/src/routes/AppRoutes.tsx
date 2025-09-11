@@ -8,12 +8,13 @@ import MainLayout from '../layout/MainLayout'
 import { AuthHydrator } from '../redux/hooks/hydrator'
 import ProtectedRoute from './ProtectedRoute'
 import UserRoutes from './UserRoutes'
-import ExpertProfile from '../components/experts/Profile'
+// import ExpertProfile from '../components/experts/Profile'
 import TermsConditions from '../pages/Terms-Conditions'
 import { PrivacyPolicy } from '../pages/Privacy-policy'
 import RefundPolicey from '../pages/Refund-policy'
 import PricingPolicy from '../pages/Pricing-policy'
 import FeedbackPolicy from '../pages/Feedback-policy'
+import ExpertRoutes from './ExpertRoutes'
 
 const AppRoutes = () => {
   <AuthHydrator/>
@@ -29,7 +30,7 @@ const AppRoutes = () => {
     <Route  path='/terms-conditions' element={<TermsConditions/>} />
     <Route  path='/pricing-policy' element={<PricingPolicy/>} />
     <Route  path='/feedback-policy' element={<FeedbackPolicy/>} />
-    <Route path='/expert/register'  element={<ExpertProfile/>} />
+ 
     </Route>
 
     <Route path='/login' element={<Login/>} />
@@ -38,6 +39,12 @@ const AppRoutes = () => {
     <Route  path='/user/*' element={
       <ProtectedRoute  allowedRoles={["CLIENT"]} >
              <UserRoutes/>
+      </ProtectedRoute>
+    } />
+
+       <Route  path='/expert/*' element={
+      <ProtectedRoute  allowedRoles={["DEV"]} >
+             <ExpertRoutes/>
       </ProtectedRoute>
     } />
   </Routes>

@@ -1,3 +1,4 @@
+
 import { handleApiError } from "../../lib/utils/errorHandling";
 import { ExpertService } from "../../services/expert/expert.service";
 import type { IExpertSignUp } from "../../types/types";
@@ -6,7 +7,8 @@ export class ExpertController {
   static async expertAccount(
     values: IExpertSignUp,
     profileFile?: File | null,
-    bannerFile?: File | null
+    bannerFile?: File | null,
+   
   ) {
     const formData = new FormData();
 Object.keys(values).forEach((key) => {
@@ -28,7 +30,11 @@ Object.keys(values).forEach((key) => {
     }
 
     try {
- await ExpertService.registerAccount(formData);
+    const response=await ExpertService.registerAccount(formData);
+      if(response){
+        console.log(response)
+      }
+
     } catch (error) {
       handleApiError(error);
       console.log(error);

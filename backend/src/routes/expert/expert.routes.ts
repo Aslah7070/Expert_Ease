@@ -10,7 +10,8 @@ import { upload } from "../../middlewares/file.middleware"
 const expert =express.Router()
 
 const expertController=container.resolve<ExpertController>("ExpertController")
-const authMiddleware = new AuthMiddleware(new JwtService());
+// const authMiddleware = new AuthMiddleware(new JwtService());
+const authMiddleware = container.resolve(AuthMiddleware);
 expert.use(authMiddleware.handle)
 expert.post(
   "/create",

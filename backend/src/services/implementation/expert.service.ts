@@ -3,6 +3,8 @@ import { ExpertRepository } from "../../repositories/implementation/export.repos
 import { IExpert } from "../../interfaces/expert.interface";
 import { UserRepository } from "../../repositories/implementation/user.repositories";
 import { S3MulterFile } from "../../interfaces/multer";
+import { toObjectId } from "../../utils/convert-objectId";
+import { Types } from "mongoose";
 
 @injectable()
 export class ExpertService {
@@ -17,23 +19,23 @@ export class ExpertService {
     id: string
   ) {
     const user = await this.userRepository.findByUserId(id);
-    console.log("u", user);
-
+  
+console.log("u",user)
     if (!user || user.role === "DEV") return null;
 
-    await this.userRepository.findUpdateByUserId(id, { role: "DEV" });
+    // await this.userRepository.findUpdateByUserId(id, { role: "DEV" });
 
-   const skills = ExpertData.skills
-  ? JSON.parse(ExpertData.skills as unknown as string)
-  : [];
+    const skills = ExpertData.skills
+      ? JSON.parse(ExpertData.skills as unknown as string)
+      : [];
 
-const languages = ExpertData.languages
-  ? JSON.parse(ExpertData.languages as unknown as string)
-  : [];
+    const languages = ExpertData.languages
+      ? JSON.parse(ExpertData.languages as unknown as string)
+      : [];
     const profileImage = files?.profileImage?.[0]?.location || null;
     const bannerImage = files?.bannerImage?.[0]?.location || null;
 
-    return await this.expertRepository.createExpert({
+    const expert = await this.expertRepository.createExpert({
       email: user.email,
       firstName: ExpertData.firstName,
       lastName: ExpertData.lastName,
@@ -46,21 +48,25 @@ const languages = ExpertData.languages
       about: ExpertData.about,
       skills: skills,
       languages: languages,
+      userId:toObjectId(id) 
     });
+
+     await this.userRepository.findUpdateByUserId(id, {
+    expertId:expert._id as Types.ObjectId,
+  });
+
+  return expert;
   }
 
-  async findExpertById(id:string){
- try {
-        const expert=await this.expertRepository.findById(id)
-        console.log("er",expert)
-          if(!expert) return null
-          
-          return expert
- } catch (error) {
-   console.log(error)
- }
+  async findExpertById(id: string) {
+    try {
+      const expert = await this.expertRepository.findOne({userId:id});
 
-    
+      if (!expert) return null;
+
+      return expert;
+    } catch (error) {
+      console.log(error);
+    }
   }
- 
 }

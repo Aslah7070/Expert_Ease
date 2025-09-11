@@ -1,4 +1,4 @@
-import { Document, PopulateOptions } from 'mongoose';
+import { Document, PopulateOptions, Types } from 'mongoose';
 
 export interface IUser extends Document {
   _id: string;
@@ -13,8 +13,7 @@ export interface IUser extends Document {
   updatedAt: Date;
   resetToken: string;
   resetTokenExpiry: Date;
-  // terms_version:string;
-  // terms_date:Date;
+  expertId:Types.ObjectId
 }
 
 export interface IBaseRepository<T extends Document> {

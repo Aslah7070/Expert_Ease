@@ -1,4 +1,4 @@
-import { Document } from "mongoose";
+import { Document, Types } from "mongoose";
 
 export interface IAgreement {
   termsVersion: string;
@@ -9,7 +9,7 @@ export interface IAgreement {
 export interface IExpert extends Document {
   email: string;
   password: string;
-
+approval:"pending"|"rejected"|"success"|"inactive"
   firstName: string;
   lastName?: string;
   phone: string;
@@ -21,11 +21,11 @@ export interface IExpert extends Document {
 bannerImage:string
   skills: string[];
   languages: string[];
-
+userId:Types.ObjectId
  termsVersion:string
  privacyVersion:string
  agreedAt:Date
-
+role:string
   isVerified: boolean;
   createdAt?: Date;
   updatedAt?: Date;

@@ -4,8 +4,6 @@ import { IExpert } from "../../interfaces/expert.interface";
 export const ExpertSchema = new Schema<IExpert>(
   {
     email: { type: String, required: true },
-    // password: { type: String, required: true },
-
     firstName: {type:String,required:true},
     lastName: {type:String},
     phone: {type:String,required:true},
@@ -15,11 +13,16 @@ export const ExpertSchema = new Schema<IExpert>(
     location: {type:String},
     experience: { type: Number, default: 0 },
     about: {type:String},
-
+    role:{type:String,default:"DEV"},
+      approval: {
+    type: String,
+    enum: ["pending","inactive", "approved", "rejected"],
+    default: "inactive", 
+  },
     skills: [String],
     languages: [String],
 
- 
+ userId:{ type:Schema.Types.ObjectId, ref: 'User' },
   termsVersion: { type: String, required: true, default: "1.0.0" },
 privacyVersion: { type: String, required: true, default: "1.0.0" },
 agreedAt: { type: Date, default: Date.now },

@@ -94,7 +94,7 @@ const isAuthenticated=useAppSelector((state)=>state.auth.isAuthenticated)
                 </Link>
                   ):(
                     <Link
-                  to="/expert/register"
+                  to="/user/expert/register"
                   className="bg-primary hover:bg-primary/90 hover:scale-105 text-primary-foreground px-8 py-3 rounded-full font-medium transition-all duration-200 shadow-lg hover:shadow-xl inline-block"
                 >
                 Join as an Expert

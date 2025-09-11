@@ -45,14 +45,13 @@ export class ExpertController {
   findExpert: RequestHandler = async (req, res, next) => {
     try {
           const {id}=req.params
-          console.log("__",id)
+         
           if(!id){
             res.status(HttpStatus.NOT_FOUND).json({success:false,message:HttpResponse.NOT_FOUND})
             return
           }
 
           const expert=await this.expertService.findExpertById(id)
-          console.log("_+",expert)
           if(expert){
             res.status(HttpStatus.OK).json({success:true,message:"accound found it",expert})
             return

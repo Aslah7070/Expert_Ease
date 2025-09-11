@@ -21,9 +21,7 @@ const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
   const dispatch = useAppDispatch();
   const location = useLocation();
   const navigate = useNavigate();
-  
-  useEffect(() => {
-    const verifyToken = async () => {
+  const verifyToken = async () => {
       try {
         const response = await axiosInstance.get(`/auth/verify-token`);
         console.log("protected",response)
@@ -47,6 +45,8 @@ const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
         setIsLoading(false);
       }
     };
+  useEffect(() => {
+    
     verifyToken();
   }, [dispatch, navigate]);
 
@@ -66,6 +66,8 @@ const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
   }
 
   if (allowedRoles && user && !allowedRoles.includes(user.role)) {
+    console.log("not")
+    verifyToken()
     return <Navigate to="/unauthorized" replace />;
   }
 
