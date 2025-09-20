@@ -5,7 +5,7 @@ import { useAppDispatch, useAppSelector } from "../redux/hooks/hook";
 import { Navigate, useLocation, useNavigate } from "react-router-dom";
 import { axiosInstance } from "../configs/axios.configs.ts";
 import { logOut, setUser } from "../redux/slices/authSlice";
-import Loader, { HorizontalLoader } from "../components/re_usables/Loader.tsx";
+import Loader from "../components/re_usables/Loader.tsx";
 
 
 interface ProtectedRouteProps {
