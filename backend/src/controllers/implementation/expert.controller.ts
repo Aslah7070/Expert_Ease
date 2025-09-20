@@ -63,4 +63,77 @@ export class ExpertController {
          console.log(error)
     }
   }
+
+  findActiveExpert:RequestHandler = async (req, res, next) => {
+
+   try {
+
+            const {_id}= JSON.parse(req.headers["x-user-payload"] as string)
+           const activeUser=await this.expertService.me(_id)
+           if(activeUser){
+            res.status(HttpStatus.OK).json({success:true,message:"find the expert",activeUser})
+            return
+           }else{
+            return res.status(HttpStatus.NOT_FOUND).json({success:false,message:HttpResponse.USER_NOT_FOUND})
+            
+           }  
+
+
+        } catch (error) {
+             console.log(error)
+        } 
+  }
+
+slotMakeFree: RequestHandler = async (req, res, next) => {
+  try {
+   
+    const { _id } = JSON.parse(req.headers["x-user-payload"] as string);
+console.log("id",_id)
+    const { data } = req.body
+
+    console.log("data",req.body)
+
+    if (!_id || !Array.isArray(data) || data.length === 0) {
+      return res.status(400).json({ message: "Expert ID and data are required" });
+    }
+    const response = await this.expertService.freeingSlots(_id, data);
+    if(response){
+      console.log(response)
+         return res.status(200).json({
+      message: "Slots created/updated successfully",
+      data: response,
+    });
+    }else{
+            return res.status(HttpStatus.NOT_FOUND).json({success:false,message:HttpResponse.USER_NOT_FOUND})
+            
+           }  
+  } catch (error) {
+    next(error);
+  }
+}
+
+
+findFreeSlots: RequestHandler = async (req, res, next) => {
+try {
+        const { _id } = JSON.parse(req.headers["x-user-payload"] as string);
+console.log("id",_id)
+ const response = await this.expertService.findSlots(_id);
+    if(response){
+      console.log(response)
+         return res.status(200).json({
+      message: "Slots created/updated successfully",
+      slots: response,
+    });
+    }else{
+            return res.status(HttpStatus.NOT_FOUND).json({success:false,message:HttpResponse.SLOT_NOT_FOUND})
+            
+   }  
+} catch (error) {
+  console.log(error)
+}
+  
+
+
+}
+
 }

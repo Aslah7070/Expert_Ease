@@ -18,6 +18,9 @@ export class ExpertRepository extends BaseRepository<IExpert> implements IExpert
       return await this.create(expertData)
     }
 
-    
-   
+    async findExpertById(expertId:string){
+        return await this.findByIdAndPopulate(expertId,["userId"])
+    }
+
+       
 }

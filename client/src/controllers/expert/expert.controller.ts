@@ -1,4 +1,5 @@
 
+import type { Slot } from "../../components/re_usables/TimeSlotPicker";
 import { handleApiError } from "../../lib/utils/errorHandling";
 import { ExpertService } from "../../services/expert/expert.service";
 import type { IExpertSignUp } from "../../types/types";
@@ -46,6 +47,35 @@ Object.keys(values).forEach((key) => {
          const response=await ExpertService.findExpertById(id)
          console.log(response)
          return response.expert
+      } catch (error) {
+        console.log(error)
+      }
+  }
+    static async findExpertActive(){
+      try {
+         const response=await ExpertService.findActiveExpert()
+         console.log(response)
+         return response.activeUser
+      } catch (error) {
+        console.log(error)
+      }
+  }
+
+    static async createExpertSlots(datesAndTimes: { date: string; time: Slot[]; }[]){
+      try {
+         const response=await ExpertService.createSlots(datesAndTimes)
+         console.log(response)
+         return response.activeUser
+      } catch (error) {
+        console.log(error)
+      }
+  }
+
+     static async findExpertSlots(){
+      try {
+         const response=await ExpertService.findSlots()
+         console.log("cioo",response)
+         return response.slots
       } catch (error) {
         console.log(error)
       }

@@ -9,25 +9,26 @@ import {
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { ExpertController } from "../../controllers/expert/expert.controller";
-import type { IExpertSignUp } from "../../types/types";
+import type { IExpert } from "../../types/types";
 import { toTitleCase } from "../../lib/utils/to-camelCase";
 import { TruncatedText } from "../re_usables/truncated";
 import { DrawerDemo } from "../re_usables/Togglebox";
 import BookingDrower from "../user/Booking";
 import ExpertDetailsSkeleton from "../skeltens/ExpertProfile";
 
-export interface IExpert
-  extends Omit<IExpertSignUp, "profileFile" | "bannerFile"> {
-  _id: string;
-  email: string;
-  profileImage: string;
-  bannerImage: string;
-  isVerified: boolean;
-  agreedAt: string;
-  createdAt: string;
-  updatedAt: string;
-  __v: number;
-}
+// export interface IExpert
+//   extends Omit<IExpertSignUp, "profileFile" | "bannerFile"> {
+//   _id: string;
+//   email: string;
+//   profileImage: string;
+//   bannerImage: string;
+//   isVerified: boolean;
+//   agreedAt: string;
+//   createdAt: string;
+//   updatedAt: string;
+
+//   __v: number;
+// }
 export default function ExpertDetails() {
   const [expert, setExpert] = useState<IExpert | null>(null);
   const [loading, setLoading] = useState(true);

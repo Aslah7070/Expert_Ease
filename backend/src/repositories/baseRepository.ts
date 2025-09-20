@@ -1,4 +1,4 @@
-import { Connection, Document, Model, Schema } from "mongoose"
+import { Connection, Document, Model, PopulateOptions, Schema } from "mongoose"
 
 
 
@@ -47,6 +47,15 @@ export class BaseRepository <T extends Document>{
     const model = this.getModel(tenantConnection);
     return await model.findByIdAndDelete(id).exec();
   }
+
+    async findByIdAndPopulate(
+    id: string,
+    populateFields: (string | PopulateOptions)[],
+    tenantConnection?: Connection
+  ): Promise<T | null> {
+    const model = this.getModel(tenantConnection);
+    return await model.findById(id).populate(populateFields).exec();
+  }
     async findOneAndUpdate(
     query: Record<string, any>,
     update: Partial<T>,
@@ -56,4 +65,6 @@ export class BaseRepository <T extends Document>{
     const model = this.getModel(tenantConnection);
     return await model.findOneAndUpdate(query, update, { ...options, new: true }).exec();
   }
+
+  
 }

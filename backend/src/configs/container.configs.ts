@@ -12,6 +12,7 @@ import { UserController } from "../controllers/implementation/user.controller";
 import { ExpertController } from "../controllers/implementation/expert.controller";
 import { ExpertService } from "../services/implementation/expert.service";
 import { ExpertRepository } from "../repositories/implementation/export.repository";
+import { ExpertSlotsRepository } from "../repositories/implementation/expertSlots.repositories";
 
 export function registerContainer(){
 
@@ -26,6 +27,7 @@ export function registerContainer(){
       container.register("ExpertService",{useClass:ExpertService})
     container.register("ExpertController",{useClass:ExpertController})
     container.register("ExportRepository",{useClass:ExpertRepository})
+    container.register("ExpertSlotsRepository",{useClass:ExpertSlotsRepository})
   
     container.register("JwtService",{useClass:JwtService})
     container.register("ChatbotController",{useClass:ChatbotController})

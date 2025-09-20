@@ -1,5 +1,5 @@
 
-import FeedbackForm from "../aboutPage/Feedback";
+import type React from "react";
 import {
   Modal,
   ModalBody,
@@ -8,30 +8,42 @@ import {
   ModalTrigger,
 } from "../ui/animatedModal";
 
+type AnimatedModalDemoProps={
+  title:string,
+  btn1:string,
+  btn2:string,
+  children:React.ReactElement
+  onSubmit?:()=>void
+  onCancel?:()=>void
+}
 
-export function AnimatedModalDemo   () {
+export function AnimatedModalDemo   ({title,btn1,btn2,children,onSubmit,onCancel}:AnimatedModalDemoProps) {
 
   return (
-    <div className="py-40  flex items-center justify-center">
+    <div className=" flex items-center justify-center ">
       <Modal>
-        <ModalTrigger className="bg-black dark:bg-white dark:text-black text-white flex justify-center group/modal-btn">
-          <span className="group-hover/modal-btn:translate-x-40 text-center transition duration-500">
-            Book your flight
+        <ModalTrigger className="bg-green-700 py-2  dark:text-black text-white flex justify-center group/modal-btn">
+          <span className=" text-center  text-white  transition duration-500">
+           {title}
           </span>
-          <div className="-translate-x-40 group-hover/modal-btn:translate-x-0 flex items-center justify-center absolute inset-0 transition duration-500 text-white z-20">
-            ✈️
-          </div>
+
         </ModalTrigger>
-        <ModalBody>
-          <ModalContent>
-              <FeedbackForm/>
+        <ModalBody
+       
+        >
+          <ModalContent  className="overflow-auto scrollbar-hide " >
+            {children}
           </ModalContent>
           <ModalFooter className="gap-4">
-            <button className="px-2 py-1 bg-gray-200 text-black dark:bg-black dark:border-black dark:text-white border border-gray-300 rounded-md text-sm w-28">
-              Cancel
+            <button 
+            onClick={onCancel}
+            className="px-2 py-1 bg-gray-200 text-black dark:bg-black dark:border-black dark:text-white border border-gray-300 rounded-md text-sm w-28">
+           {btn1}
             </button>
-            <button className="bg-black text-white dark:bg-white dark:text-black text-sm px-2 py-1 rounded-md border border-black w-28">
-              Book Now
+            <button 
+            onClick={onSubmit}
+            className="bg-black text-white dark:bg-white dark:text-black text-sm px-2 py-1 rounded-md border border-black w-28">
+              {btn2}
             </button>
           </ModalFooter>
         </ModalBody>

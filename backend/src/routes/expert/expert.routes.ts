@@ -5,12 +5,10 @@ import express from "express"
 import { container } from "tsyringe"
 import { ExpertController } from "../../controllers/implementation/expert.controller"
 import { AuthMiddleware } from "../../middlewares/verify-token.middleware"
-import { JwtService } from "../../services/implementation/jwt.service"
 import { upload } from "../../middlewares/file.middleware"
 const expert =express.Router()
 
 const expertController=container.resolve<ExpertController>("ExpertController")
-// const authMiddleware = new AuthMiddleware(new JwtService());
 const authMiddleware = container.resolve(AuthMiddleware);
 expert.use(authMiddleware.handle)
 expert.post(
@@ -21,8 +19,10 @@ expert.post(
   ]),
   expertController.registerExpert
 );
-expert.get("/:id",expertController.findExpert)
-
+expert.get("/me", expertController.findActiveExpert); 
+expert.get("/slots", expertController.findFreeSlots);
+expert.get("/:id", expertController.findExpert);
+expert.post("/slots", expertController.slotMakeFree);
 
 
 export {expert}

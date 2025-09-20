@@ -85,15 +85,18 @@ const NavBar = () => {
   const items=[{name:"Profile",id:1},{name:"Logout",id:2}]
   return (
     <nav
-      className={`fixed w-screen z-50 transition-all duration-300   ${
+      className={`fixed  w-screen z-50 transition-all duration-300   ${
         isScrolled
           ? "bg-[#f5f5f3]"
           : " "
       }`}
     >
       <div ref={navRef} className="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8 ">
+         
         <div className="flex justify-between px-6 h-18 mt-2 mb-2 items-center">
-          <div className="flex-shrink-0">
+               
+          <div className="flex items-center justify-between ">
+
             <Link className="flex flex-col items-center" to="/user">
               <img
                 src={IMAGES.ExpertEase_Logo}

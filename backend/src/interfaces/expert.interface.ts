@@ -1,4 +1,5 @@
 import { Document, Types } from "mongoose";
+import { IUser } from "./user.interface";
 
 export interface IAgreement {
   termsVersion: string;
@@ -7,6 +8,7 @@ export interface IAgreement {
 }
 
 export interface IExpert extends Document {
+  _id:Types.ObjectId|string;
   email: string;
   password: string;
 approval:"pending"|"rejected"|"success"|"inactive"
@@ -21,7 +23,7 @@ approval:"pending"|"rejected"|"success"|"inactive"
 bannerImage:string
   skills: string[];
   languages: string[];
-userId:Types.ObjectId
+userId:Types.ObjectId|IUser
  termsVersion:string
  privacyVersion:string
  agreedAt:Date
@@ -29,4 +31,16 @@ role:string
   isVerified: boolean;
   createdAt?: Date;
   updatedAt?: Date;
+}
+
+
+
+export interface IExpertSlots extends Document {
+  expertId:Types.ObjectId; 
+  date: Date;                        
+  slots: {
+    startTime: string;               
+    endTime: string;                   
+    isBooked: boolean;              
+  }[];
 }

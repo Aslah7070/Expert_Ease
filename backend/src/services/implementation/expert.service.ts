@@ -5,12 +5,14 @@ import { UserRepository } from "../../repositories/implementation/user.repositor
 import { S3MulterFile } from "../../interfaces/multer";
 import { toObjectId } from "../../utils/convert-objectId";
 import { Types } from "mongoose";
+import { ExpertSlotsRepository } from "../../repositories/implementation/expertSlots.repositories";
 
 @injectable()
 export class ExpertService {
   constructor(
     @inject("ExportRepository") private expertRepository: ExpertRepository,
-    @inject("UserRepository") private userRepository: UserRepository
+    @inject("UserRepository") private userRepository: UserRepository,
+    @inject("ExpertSlotsRepository") private expertSlotsRepository: ExpertSlotsRepository
   ) {}
 
   async signUpExpert(
@@ -22,8 +24,6 @@ export class ExpertService {
   
 console.log("u",user)
     if (!user || user.role === "DEV") return null;
-
-    // await this.userRepository.findUpdateByUserId(id, { role: "DEV" });
 
     const skills = ExpertData.skills
       ? JSON.parse(ExpertData.skills as unknown as string)
@@ -69,4 +69,48 @@ console.log("u",user)
       console.log(error);
     }
   }
+  async me(id:string){
+    try {
+      const expert =await this.expertRepository.findOne({userId:id}) 
+         if (!expert) return null;
+          console.log("expereiiiiiiiiiiiiiit",expert)
+        const populatedData = await this.expertRepository.findExpertById(expert._id as string);
+
+      return populatedData;
+    } catch (error) {
+       console.log("hoi",error);
+    }
+  }
+
+async freeingSlots(expertId: string, availabilities: { date: string; time: any[] }[]) {
+  try {
+    const results = [];
+ console.log("up",availabilities)
+    for (const availability of availabilities) {
+      const { date, time } = availability;
+      if (!date || !Array.isArray(time) || time.length === 0) continue;
+      const updated = await this.expertSlotsRepository.updateSlotsForDate(expertId, date, time);
+      console.log("up",updated)
+      results.push(updated);
+    }
+
+    if(results.length!==0){
+      return results;
+    }
+    return null
+  } catch (error) {
+    throw error;
+  }
+}
+
+async findSlots(expertId:string) {
+         
+
+  const datesAndTimes= await this.expertSlotsRepository.findeSlotsForDate(expertId)
+  if(datesAndTimes.length!==0){
+           return datesAndTimes
+  }
+
+  return []
+}
 }

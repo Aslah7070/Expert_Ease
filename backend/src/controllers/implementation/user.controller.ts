@@ -26,7 +26,7 @@ export class UserController{
 
 
         } catch (error) {
-            
+             console.log(error)
         }
 
     }

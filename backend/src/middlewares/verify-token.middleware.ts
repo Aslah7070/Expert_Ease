@@ -37,11 +37,12 @@ export class AuthMiddleware {
 
       const user=await this.userService.me(payload._id)
       console.log("uii",user?.role)
+      console.log("uiiw",user&&(payload.role!==user.role))
       if(user&&(payload.role!==user.role)){
           return next(createHttpError(HttpStatus.UNAUTHORIZED, HttpResponse.INVALID_TOKEN));
       }
         console.log("payload",payload)
-      req.headers["x-user-payload"] = JSON.stringify(payload);
+      req.headers["x-user-payload"] = JSON.stringify(payload) ;
 
       next();
     } catch (err: any) { 

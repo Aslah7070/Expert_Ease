@@ -22,13 +22,10 @@ export default function ExpertProfile() {
   const [activeUser, setActiveUser] = useState<IUser | null>(null);
   const [termsAccepted, setTermsAccepted] = useState(false);
 const [privacyAccepted, setPrivacyAccepted] = useState(false);
-  // const [profileImage, setProfileImage] = useState<string | null>(null);
   const currentUserDetails = async () => {
     const user = await UserController.findUser();
     setActiveUser(user);
   };
-  console.log("active",activeUser)
-  console.log("user",user)
   useEffect(() => {
     if (!user?._id) return;
     currentUserDetails();
@@ -49,7 +46,7 @@ const [privacyAccepted, setPrivacyAccepted] = useState(false);
       profession: "",
       location: "",
       experience: "",
-      profileFile:null,
+      profileImage:null,
       about: "",
       skills: [],
       languages: [],
@@ -184,7 +181,7 @@ const [privacyAccepted, setPrivacyAccepted] = useState(false);
             </label>
           </div>
           <div className="absolute left-5  top-5/12 ">
-            <label className={`flex h-32 w-32 cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed  ${formik.touched.profileFile && formik.errors.profileFile?"border-red-300":"border-gray-600"}  bg-gradient-to-tr from-[#86a8e7] via-[#6e8a9b] to-[#86a8e7] hover:border-[#041a05]`}>
+            <label className={`flex h-32 w-32 cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed  ${formik.touched.profileImage && formik.errors.profileImage?"border-red-300":"border-gray-600"}  bg-gradient-to-tr from-[#86a8e7] via-[#6e8a9b] to-[#86a8e7] hover:border-[#041a05]`}>
               {profilePreview ? (
                 <img
                   src={profilePreview}
@@ -203,9 +200,9 @@ const [privacyAccepted, setPrivacyAccepted] = useState(false);
                 className="hidden"
               />
             </label>
-                    {formik.touched.profileFile && formik.errors.profileFile && (
+                    {formik.touched.profileImage && formik.errors.profileImage && (
                 <p className="text-red-500 text-sm mt-1">
-                  {formik.errors.profileFile}
+                  {formik.errors.profileImage}
                 </p>
               )}
           </div>

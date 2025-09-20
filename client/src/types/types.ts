@@ -1,3 +1,5 @@
+import type { Slot } from "../components/re_usables/TimeSlotPicker"
+
 export  interface ISignUp{
     name:string
     email:string
@@ -34,12 +36,44 @@ export interface IExpertSignUp{
       languages:string[],
       termsVersion:string,
       privacyVersion:string,
-      profileFile:File|null
-      bannerFile?:File
+      profileImage:File|null
+      bannerImage?:File
 }
+
+export interface IExpert {
+  _id: string;
+  firstName: string;
+  lastName: string;
+  profileImage:string;
+  bannerImage:string;
+  phone: string;
+  profession: string;
+  location: string;
+  experience: string;
+  about: string;
+  skills: string[];
+  languages: string[];
+  termsVersion: string;
+  privacyVersion: string;
+  userId: IUser;   
+  createdAt: string;
+  updatedAt: string;
+}
+
 export interface DecodedToken {
   _id: string;
   name: string;
   role: string;
   expertId?:string
+}
+
+
+export interface ExpertDaySlot {
+  _id: string;
+  expertId: string;
+  date: string; 
+  slots: Slot[];
+  createdAt: string;
+  updatedAt: string;
+  __v: number;
 }

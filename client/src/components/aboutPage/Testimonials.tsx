@@ -9,6 +9,7 @@ interface Testimonial {
   
   import { Card } from "../ui/Card";
   import {IMAGES} from "../../assets/images/images"
+  import FeedbackForm from "../aboutPage/Feedback";
   import {
     Carousel,
     CarouselContent,
@@ -106,7 +107,9 @@ import { AnimatedModalDemo } from "../re_usables/animatedModal";
   Hear from our valued clients who have experienced the impact of our services firsthand. 
   Their feedback inspires us to keep delivering excellence every day. 
 </p>
-<AnimatedModalDemo/>
+<AnimatedModalDemo title=" Book Slots" btn1="Cancel" btn2="Book Now"  >
+  <FeedbackForm/>
+</AnimatedModalDemo>
         <div className="max-w-[80rem] mx-auto px-4">
           <div className="space-y-6">
       

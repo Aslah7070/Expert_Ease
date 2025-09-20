@@ -7,7 +7,6 @@ import { JwtService } from "../../services/implementation/jwt.service"
 const user=express.Router()
 
 const userController=container.resolve<UserController>("UserController")
-// const authMiddleware = new AuthMiddleware(new JwtService());
 const authMiddleware = container.resolve(AuthMiddleware);
 
 user.use(authMiddleware.handle)

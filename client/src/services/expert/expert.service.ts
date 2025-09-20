@@ -1,4 +1,5 @@
 
+import type { Slot } from "../../components/re_usables/TimeSlotPicker.tsx"
 import { axiosInstance } from "../../configs/axios.configs.ts"
 import { handleApiError } from "../../lib/utils/errorHandling"
 
@@ -27,4 +28,35 @@ export class ExpertService{
         handleApiError(error)
       }
     }
+
+      static async findActiveExpert(){
+      try {
+           const response=await axiosInstance.get(`/expert/me`)
+           return response.data
+      } catch (error) {
+        handleApiError(error)
+      }
+    }
+
+       static async createSlots(data: { date: string; time: Slot[] }[]){
+        console.log("io",data)
+      try {
+           const response=await axiosInstance.post(`/expert/slots`,{data})
+           return response.data
+      } catch (error) {
+        handleApiError(error)
+      }
+    }
+
+        static async findSlots(){
+       
+      try {
+           const response=await axiosInstance.get(`/expert/slots`)
+           console.log("dios",response)
+           return response.data
+      } catch (error) {
+        handleApiError(error)
+      }
+    }
+
 }
