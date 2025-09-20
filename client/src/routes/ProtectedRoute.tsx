@@ -41,7 +41,7 @@ const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
     navigate("/");
   } finally {
     const elapsed = Date.now() - start;
-    const minDelay = 1000; 
+    const minDelay = 2000; 
     const remaining = minDelay - elapsed;
     console.log("remaining",remaining)
 
