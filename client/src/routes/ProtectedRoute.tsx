@@ -5,6 +5,7 @@ import { useAppDispatch, useAppSelector } from "../redux/hooks/hook";
 import { Navigate, useLocation, useNavigate } from "react-router-dom";
 import { axiosInstance } from "../configs/axios.configs.ts";
 import { logOut, setUser } from "../redux/slices/authSlice";
+import Loader from "../components/re_usables/Loader.tsx";
 
 
 interface ProtectedRouteProps {
@@ -54,9 +55,9 @@ const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
 
   if (isLoading) {
     return (
-      <div className="w-full h-screen flex items-center justify-center">
-        {/* <ScaleLoader color="rgb(37, 99, 235)" /> */}
-     <h1>hello</h1>
+      <div className="w-full h-screen flex bg-black items-center justify-center">
+
+    <Loader/>
   
       </div>
     );

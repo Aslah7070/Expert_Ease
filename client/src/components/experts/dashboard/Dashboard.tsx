@@ -5,36 +5,36 @@ import { BookingCard } from './BookedCard';
 import BasicDateCalendar from './CalenderExpert';
 
 import { Link } from 'react-router-dom';
-import { useEffect, useState } from 'react';
 import { ExpertController } from '../../../controllers/expert/expert.controller';
-
 import { AnimatedModalDemo } from '../../re_usables/animatedModal';
 import SlotCard from './SlotSpaces';
 import type { IExpert } from '../../../types/types';
+import { useQuery } from '@tanstack/react-query';
+
+import { ProfileColSkeleton } from '../../skeltens/expertHome/ProfileCol';
+import { BookingCardSkeleton } from '../../skeltens/expertHome/BookingCarSkelton';
+import { SlotCardSkeleton } from '../../skeltens/expertHome/SlotsCardSkelton';
+import { CalendarScheduleSkeleton } from '../../skeltens/expertHome/CalenderSheduledSkelton';
+import { FilterButtonsSkeleton } from '../../skeltens/expertHome/FilterSkeltonBtns';
 
 
 export const ExpertCentralDashboard = () => {
-  const [activeExpert,setActiveExpert]=useState<Partial<IExpert>>()
-
-  console.log("activeExpert",activeExpert)
 
 
-  useEffect(()=>{
-const findMe=async()=>{
-      const response=await ExpertController.findExpertActive()
-      console.log("objectoi",response)
-      setActiveExpert(response)
-}
-     findMe()
-
-  },[])
-
+ const { data: activeExpert, isLoading } = useQuery<Partial<IExpert>>({
+  queryKey: ["activeExpert"],
+  queryFn: () => ExpertController.findExpertActive(),
+  refetchOnWindowFocus: false, 
+  refetchOnReconnect: false,   
+  refetchInterval: false,      
+});
   const scheduleItems = [
     { date: "22", istrue: true, time: "12:00", title: "Today", color: "bg-transparent" },
     { date: "8", istrue: false, time: "13:40", title: "Meeting Zoon", color: "bg-green-700" },
     { date: "7", istrue: false, time: "17:00", title: "Meeting Over", color: "bg-gray-500" },
     { date: "9", istrue: false, time: "9:00", title: "Selected Day", color: "bg-blue-700" },
   ];
+
 
   const bookings = [
     {
@@ -150,6 +150,8 @@ const findMe=async()=>{
 
   }
 
+
+
   return (
     <div className="min-h-screen bg-gray-50  bg-gradient-to-tr from-primary/10 to-primary/30">
       <div className="flex">
@@ -159,14 +161,16 @@ const findMe=async()=>{
    
             <div className="col-span-12 lg:col-span-4">
 
-            { activeExpert&& <ExpertProfilePage activeExpert={activeExpert  as IExpert} /> }
+            { isLoading?(
+               <ProfileColSkeleton/>
+            ): activeExpert&& <ExpertProfilePage activeExpert={activeExpert  as IExpert} /> }
             </div>
 
            
             <div className="col-span-12 lg:col-span-5 space-y-6">
               <div className="bg-white rounded-2xl p-4 sm:p-6">
                 
-                <div className="flex flex-wrap gap-2 mb-5">
+               {!isLoading? <div className="flex flex-wrap gap-2 mb-5">
                   {["All", "Pending", "Completed", "Rejected"].map((label) => (
                     <button
                       key={label}
@@ -175,12 +179,14 @@ const findMe=async()=>{
                       {label}
                     </button>
                   ))}
-                </div>
+                </div>:<FilterButtonsSkeleton/>}
 
                 
                 <div className="max-h-80 overflow-y-auto scrollbar-hide space-y-3">
-                  {bookings.map((booking, index) => (
-                    <BookingCard key={index} {...booking} />
+                  {
+                
+                  bookings.map((booking, index) => (
+                     isLoading?<BookingCardSkeleton/>: <BookingCard key={index} {...booking} />
                   ))}
                 </div>
                 <div className="py-3 flex justify-center items-center">
@@ -194,8 +200,11 @@ const findMe=async()=>{
   Your Free Time
 </p>
               <div className="grid grid-cols-1 md:grid-cols-2 scrollbar-thin pt-2   p-2 overflow-auto h-82 gap-4">
-              
-      {mockData.map((item) => (
+               
+      {
+      isLoading
+        ? Array.from({ length: 4 }).map((_, i) => <SlotCardSkeleton key={i} />):
+      mockData.map((item) => (
         <SlotCard key={item._id} date={item.date} slots={item.slots} />
       ))}
     </div>
@@ -228,7 +237,8 @@ const findMe=async()=>{
                 </div>
               </div>
 
-              <div className="bg-white text-black rounded-2xl flex flex-col items-center ">
+             {
+              !isLoading? <div className="bg-white text-black rounded-2xl flex flex-col items-center ">
                 <BasicDateCalendar />
                 <div className="space-y-3 border-t py-4 w-full">
                   {scheduleItems.map((item, index) => (
@@ -249,7 +259,8 @@ const findMe=async()=>{
                     </div>
                   ))}
                 </div>
-              </div>
+              </div>:<CalendarScheduleSkeleton/>
+             }
             </div>
           </div>
         </div>

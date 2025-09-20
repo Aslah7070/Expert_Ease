@@ -3,11 +3,18 @@ import AppRoutes from "./routes/AppRoutes";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { Toaster } from "react-hot-toast";
-
+  import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 function App() {
+
+
+const queryClient = new QueryClient();
   return (
     <>
       <BrowserRouter>
+
+
+  <QueryClientProvider client={queryClient}>
+
 
         <AppRoutes />
         
@@ -25,6 +32,7 @@ function App() {
         />
         
         <Toaster position="top-right" />
+          </QueryClientProvider>
       </BrowserRouter>
     </>
   );
