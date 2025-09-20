@@ -1,4 +1,4 @@
-import { formatDateToIST } from "../../../lib/utils/formatDate.util";
+import { SquarePen } from "lucide-react";
 import { toTitleCase } from "../../../lib/utils/to-camelCase";
 import type { IExpert } from "../../../types/types";
 import { AnimatedModalDemo } from "../../re_usables/animatedModal";
@@ -13,7 +13,7 @@ const activeUser: IExpert = {
   phone: "8138825296",
   profession: "Full Stack Developer",
   location: "Kochi, Kerala, India",
-  experience: "2.5", 
+  experience: "2.5",
   about:
     "I am a passionate developer with 3+ years experience building web apps.",
   skills: ["React", "Node.js", "MongoDB", "Tailwind CSS"],
@@ -30,7 +30,7 @@ const activeUser: IExpert = {
     isActive: true,
     createdAt: new Date().toISOString(),
     updatedAt: new Date().toISOString(),
-  }, 
+  },
   createdAt: new Date().toISOString(),
   updatedAt: new Date().toISOString(),
 };
@@ -43,44 +43,37 @@ export const ExpertProfilePage = ({ activeExpert }: ExpertProfileProps) => {
 
   const onCancel = () => {};
   return (
-    <div className="col-span-4 bg-white  rounded-2xl p-6 md:fixed  md:w-[370px]   ">
-      <div className="flex flex-col items-center text-center">
-        <div className="md:h-38 w-full relative">
+    <div className="col-span-4 bg-white h-[600px]  rounded-2xl p-6 md:fixed  md:w-[370px]   ">
+      <div className="flex flex-col items-center text-center relative">
+        <div className="md:h-38  w-full relative">
           <div className="h-32 md:h-32 w-full shadow-2xl rounded-lg bg-gradient-to-tr from-[#aeb2bb] via-[#6e8a9b] to-[#d6d8dd]">
             {activeExpert.bannerImage && (
               <img
-                src={activeExpert.bannerImage}
+                src={activeExpert.bannerImage||"https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&h=400&fit=crop&crop=face"}
                 className="absolute inset-0 h-36 w-full object-cover rounded-lg"
                 alt=""
               />
             )}
 
-            <div className="absolute top-6/12 left-1/2 transform -translate-x-1/2 w-24">
+            <div className="absolute top-7/12 left-1/6 transform -translate-x-1/2 w-24">
               <img
                 src={
                   activeExpert.profileImage ||
                   "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&h=400&fit=crop&crop=face"
                 }
                 alt="Profile Preview"
-                className="h-24 w-24 rounded-full border-4 border-white shadow-lg object-cover"
+                className="h-24 w-24 rounded-full border-4 border-white object-cover"
               />
             </div>
           </div>
         </div>
 
-        <div className="mt-14 mb-6">
-          <h2 className="text-2xl font-bold text-gray-900 mb-1">
+        <div className=" ">
+          <h2 className="text-2xl font-bold text-gray-900">
             {toTitleCase(activeExpert.firstName)}
           </h2>
           <p className="text-gray-500 mb-2">
             {toTitleCase(activeExpert.profession)}
-          </p>
-          <p className="text-sm text-gray-600 mb-2">
-            {activeExpert.userId.email}
-          </p>
-          <p className="text-xs text-gray-500">Joined on</p>
-          <p className="text-sm font-medium text-gray-900">
-            {formatDateToIST(activeExpert.createdAt)}
           </p>
         </div>
 
@@ -125,12 +118,12 @@ export const ExpertProfilePage = ({ activeExpert }: ExpertProfileProps) => {
           </div>
         </div>
 
-        {/* Edit Button */}
-        <div className="w-full flex justify-center">
+        <div className="w-full absolute left-30 top-36">
           <AnimatedModalDemo
-            title="EditProfile"
+            title={<SquarePen />}
             btn1="Cancel"
             btn2="Confirm"
+            toggleColor="bg-gray-500"
             onSubmit={handleSubmit}
             onCancel={onCancel}
           >

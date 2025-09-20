@@ -9,20 +9,21 @@ import {
 } from "../ui/animatedModal";
 
 type AnimatedModalDemoProps={
-  title:string,
+  title:string|React.ReactElement,
   btn1:string,
   btn2:string,
   children:React.ReactElement
+  toggleColor?:string
   onSubmit?:()=>void
   onCancel?:()=>void
 }
 
-export function AnimatedModalDemo   ({title,btn1,btn2,children,onSubmit,onCancel}:AnimatedModalDemoProps) {
+export function AnimatedModalDemo   ({title,btn1,btn2,children,onSubmit,onCancel,toggleColor}:AnimatedModalDemoProps) {
 
   return (
     <div className=" flex items-center justify-center ">
       <Modal>
-        <ModalTrigger className="bg-green-700 py-2  dark:text-black text-white flex justify-center group/modal-btn">
+        <ModalTrigger className={`py-2  ${toggleColor} dark:text-black text-white flex justify-center group/modal-btn`}>
           <span className=" text-center  text-white  transition duration-500">
            {title}
           </span>

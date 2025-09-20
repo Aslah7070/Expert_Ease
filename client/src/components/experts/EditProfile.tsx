@@ -81,10 +81,10 @@ const handleBannerChange = (e: React.ChangeEvent<HTMLInputElement>) => {
             <img
               src={bannerPreview}
               alt=""
-              className="absolute inset-0 h-30 w-full object-cover rounded-lg"
+              className="absolute inset-0 h-32 w-full object-cover rounded-lg"
             />
           )}
-          <div className="flex justify-end px-4 pt-2 text-white">
+          <div className="flex justify-end px-4 pt-2 text-white relative z-10">
             <label className="flex cursor-pointer bg-red-500 flex-col items-center justify-center rounded-full w-10 h-10 shadow-2xl border-gray-600 bg-gradient-to-tr from-[#86a8e7] via-[#6e8a9b] to-[#86a8e7] hover:border-[#041a05]">
               <CloudUpload />
               <input
