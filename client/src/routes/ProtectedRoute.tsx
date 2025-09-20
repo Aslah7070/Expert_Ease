@@ -5,7 +5,7 @@ import { useAppDispatch, useAppSelector } from "../redux/hooks/hook";
 import { Navigate, useLocation, useNavigate } from "react-router-dom";
 import { axiosInstance } from "../configs/axios.configs.ts";
 import { logOut, setUser } from "../redux/slices/authSlice";
-import Loader from "../components/re_usables/Loader.tsx";
+import Loader, { HorizontalLoader } from "../components/re_usables/Loader.tsx";
 
 
 interface ProtectedRouteProps {
@@ -64,6 +64,7 @@ const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
       <div className="w-full h-screen flex bg-black items-center justify-center">
 
     <Loader/>
+    {/* <HorizontalLoader/> */}
   
       </div>
     );
