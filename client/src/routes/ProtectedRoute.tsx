@@ -23,30 +23,35 @@ const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
   const dispatch = useAppDispatch();
   const location = useLocation();
   const navigate = useNavigate();
+
   const verifyToken = async () => {
-      try {
-        const response = await axiosInstance.get(`/auth/verify-token`);
-        console.log("protected",response)
-        // return <h1>afdfsd</h1>
+  const start = Date.now();
+  try {
+    const response = await axiosInstance.get(`/auth/verify-token`);
+    if (response.data.success) {
+      const { user } = response.data;
+      dispatch(setUser({ user }));
+    } else {
+      dispatch(logOut());
+      navigate("/");
+    }
+  } catch (error) {
+    console.error("Token verification failed:", error);
+    dispatch(logOut());
+    navigate("/");
+  } finally {
+    const elapsed = Date.now() - start;
+    const minDelay = 600; 
+    const remaining = minDelay - elapsed;
 
-        if (response.data.success) {
-          const {user}=response.data
+    if (remaining > 0) {
+      setTimeout(() => setIsLoading(false), remaining);
+    } else {
+      setIsLoading(false);
+    }
+  }
+};
 
-          dispatch(
-            setUser({user})
-          );
-        } else {
-          dispatch(logOut());
-          navigate("/"); 
-        }
-      } catch (error) {
-        console.error("Token verification failed:", error);
-        dispatch(logOut());
-        navigate("/");
-      } finally {
-        setIsLoading(false);
-      }
-    };
   useEffect(() => {
     
     verifyToken();
