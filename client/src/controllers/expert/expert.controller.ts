@@ -34,6 +34,7 @@ Object.keys(values).forEach((key) => {
     const response=await ExpertService.registerAccount(formData);
       if(response){
         console.log(response)
+        return response
       }
 
     } catch (error) {
@@ -45,7 +46,7 @@ Object.keys(values).forEach((key) => {
   static async findExpert(id:string){
       try {
          const response=await ExpertService.findExpertById(id)
-         console.log(response)
+
          return response.expert
       } catch (error) {
         console.log(error)
@@ -71,11 +72,21 @@ Object.keys(values).forEach((key) => {
       }
   }
 
-     static async findExpertSlots(){
+     static async findExpertSlots(page:number,limit:number){
       try {
-         const response=await ExpertService.findSlots()
+         const response=await ExpertService.findSlots(page,limit)
          console.log("cioo",response)
-         return response.slots
+         return response
+      } catch (error) {
+        console.log(error)
+      }
+  }
+
+       static async findExpertSlotsMonthBased(month:number,year:number){
+      try {
+         const response=await ExpertService.findSlotsMonthBased(month,year)
+         console.log("again",response)
+         return response
       } catch (error) {
         console.log(error)
       }

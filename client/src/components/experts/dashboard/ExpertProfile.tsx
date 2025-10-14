@@ -4,36 +4,36 @@ import type { IExpert } from "../../../types/types";
 import { AnimatedModalDemo } from "../../re_usables/animatedModal";
 import EditProfile from "../EditProfile";
 
-const activeUser: IExpert = {
-  _id: "u123",
-  firstName: "Aslah",
-  lastName: "K",
-  profileImage: "https://yourcdn.com/users/u123/profile.jpg",
-  bannerImage: "https://yourcdn.com/users/u123/banner.jpg",
-  phone: "8138825296",
-  profession: "Full Stack Developer",
-  location: "Kochi, Kerala, India",
-  experience: "2.5",
-  about:
-    "I am a passionate developer with 3+ years experience building web apps.",
-  skills: ["React", "Node.js", "MongoDB", "Tailwind CSS"],
-  languages: ["English", "Malayalam", "Hindi"],
-  termsVersion: "1.0.0",
-  privacyVersion: "1.0.0",
-  userId: {
-    _id: "u123",
-    name: "Aslah K",
-    email: "aslah@example.com",
-    phone: "8138825296",
-    role: "CLIENT",
-    avatarUrl: "https://yourcdn.com/users/u123/avatar.jpg",
-    isActive: true,
-    createdAt: new Date().toISOString(),
-    updatedAt: new Date().toISOString(),
-  },
-  createdAt: new Date().toISOString(),
-  updatedAt: new Date().toISOString(),
-};
+// const activeUser: IExpert = {
+//   _id: "u123",
+//   firstName: "Aslah",
+//   lastName: "K",
+//   profileImage: "https://yourcdn.com/users/u123/profile.jpg",
+//   bannerImage: "https://yourcdn.com/users/u123/banner.jpg",
+//   phone: "8138825296",
+//   profession: "Full Stack Developer",
+//   location: "Kochi, Kerala, India",
+//   experience: "2.5",
+//   about:
+//     "I am a passionate developer with 3+ years experience building web apps.",
+//   skills: ["React", "Node.js", "MongoDB", "Tailwind CSS"],
+//   languages: ["English", "Malayalam", "Hindi"],
+//   termsVersion: "1.0.0",
+//   privacyVersion: "1.0.0",
+//   userId: {
+//     _id: "u123",
+//     name: "Aslah K",
+//     email: "aslah@example.com",
+//     phone: "8138825296",
+//     role: "CLIENT",
+//     avatarUrl: "https://yourcdn.com/users/u123/avatar.jpg",
+//     isActive: true,
+//     createdAt: new Date().toISOString(),
+//     updatedAt: new Date().toISOString(),
+//   },
+//   createdAt: new Date().toISOString(),
+//   updatedAt: new Date().toISOString(),
+// };
 
 type ExpertProfileProps = {
   activeExpert: IExpert;
@@ -50,7 +50,7 @@ export const ExpertProfilePage = ({ activeExpert }: ExpertProfileProps) => {
             {activeExpert.bannerImage && (
               <img
                 src={activeExpert.bannerImage||"https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&h=400&fit=crop&crop=face"}
-                className="absolute inset-0 h-36 w-full object-cover rounded-lg"
+                className="absolute inset-0 h-32 w-full object-cover rounded-lg"
                 alt=""
               />
             )}
@@ -77,10 +77,12 @@ export const ExpertProfilePage = ({ activeExpert }: ExpertProfileProps) => {
           </p>
         </div>
 
-        <div className="w-full text-left mb-6">
-          <h3 className="text-lg font-semibold text-gray-800 mb-2">About</h3>
-          <p className="text-sm text-gray-600">{activeExpert.about}</p>
-        </div>
+<div className="w-full text-left mb-6">
+  <h3 className="text-lg font-semibold text-gray-800 mb-2">About</h3>
+  <p className="text-sm text-gray-600 max-h-[3.5rem] overflow-y-auto scrollbar-thin shadow-2xl   pr-2 leading-5">
+    {activeExpert.about}
+  </p>
+</div>
 
         <div className="w-full text-left mb-6">
           <h3 className="text-lg font-semibold text-gray-800 mb-2">Location</h3>
@@ -127,7 +129,7 @@ export const ExpertProfilePage = ({ activeExpert }: ExpertProfileProps) => {
             onSubmit={handleSubmit}
             onCancel={onCancel}
           >
-            <EditProfile activeUser={activeUser} />
+            <EditProfile activeUser={activeExpert} />
           </AnimatedModalDemo>
         </div>
       </div>

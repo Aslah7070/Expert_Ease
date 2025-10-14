@@ -41,7 +41,7 @@ const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
     navigate("/");
   } finally {
     const elapsed = Date.now() - start;
-    const minDelay = 6000; 
+    const minDelay = 1000; 
     const remaining = minDelay - elapsed;
     console.log("remaining",remaining)
 
@@ -64,7 +64,7 @@ const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
       <div className="w-full h-screen flex bg-black items-center justify-center">
 
     <Loader/>
-    {/* <HorizontalLoader/> */}
+
   
       </div>
     );
@@ -73,6 +73,8 @@ const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
   if (!isAuthenticated) {
     return <Navigate to="/" state={{ from: location }} replace />;
   }
+
+  console.log(allowedRoles,"ddd")
 
   if (allowedRoles && user && !allowedRoles.includes(user.role)) {
     console.log("not")

@@ -10,6 +10,7 @@ import { ExpertController } from "../../controllers/expert/expert.controller";
 import { expertValidationSchema } from "../../schemas/experts/experts";
 import { toast } from "react-toastify";
 import ApprovalPage from "./ApprovExpert";
+import BasicAlerts from "../re_usables/AlertMessage";
 
 type Section = "skills" | "language";
 
@@ -35,6 +36,7 @@ const [privacyAccepted, setPrivacyAccepted] = useState(false);
     language: false,
   });
   const [skillInput, setSkillInput] = useState("");
+  const [showAlert, setShowAlert] = useState(false);
   const [languageInput, setLanguageInput] = useState("");
   const inputRef = useRef<HTMLInputElement | null>(null);
 
@@ -60,7 +62,12 @@ const [privacyAccepted, setPrivacyAccepted] = useState(false);
         return
       }
       alert("success")
-    await ExpertController.expertAccount(values,profileFile,bannerFile)
+      const result= await ExpertController.expertAccount(values,profileFile,bannerFile)
+      console.log("success",result)
+      if(result){
+        setShowAlert(true)
+     
+      }
     },
   });
 
@@ -152,10 +159,10 @@ const [privacyAccepted, setPrivacyAccepted] = useState(false);
       if (profilePreview) URL.revokeObjectURL(profilePreview) ;
       if (bannerPreview) URL.revokeObjectURL(bannerPreview);
     };
-  }, [profilePreview, bannerPreview]);
+  }, [profilePreview, bannerPreview]);  
 
-
-     if(user.expertId)return<ApprovalPage/>
+         console.log("user",user)
+     if(user?.expertId&&user.role==="CLIENT")return<ApprovalPage/>
 
 
   return (
@@ -206,7 +213,7 @@ const [privacyAccepted, setPrivacyAccepted] = useState(false);
                 </p>
               )}
           </div>
-
+{showAlert && <BasicAlerts />}
           <div className=" absolute left-5  top-8/12  ml-36 text-black bg-amber-40">
             <h1 className="text-2xl font-semibold ">{activeUser?.name}</h1>
             <p className="text-[#03222c]">{activeUser?.email}</p>

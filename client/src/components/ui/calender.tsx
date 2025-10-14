@@ -62,15 +62,15 @@ function Calendar({
           defaultClassNames.button_next
         ),
         month_caption: cn(
-          "flex items-center justify-center h-(--cell-size) w-full px-(--cell-size)",
+          "flex items-center text-black justify-center h-(--cell-size) w-full px-(--cell-size)",
           defaultClassNames.month_caption
         ),
         dropdowns: cn(
-          "w-full flex items-center text-sm font-medium justify-center h-(--cell-size) gap-1.5",
+          "w-full flex items-center text-black text-sm font-medium justify-center h-(--cell-size) gap-1.5",
           defaultClassNames.dropdowns
         ),
     dropdown_root: cn(
-  "relative border border-white text-white bg-transparent rounded-md px-2 py-1 has-focus:ring-2 has-focus:ring-white",
+  "relative border border-white text-gray-400 bg-transparent rounded-md px-2 py-1 has-focus:ring-2 has-focus:ring-white",
   defaultClassNames.dropdown_root
 ),
         dropdown: cn(
@@ -226,3 +226,4 @@ function CalendarDayButton({
 }
 
 export { Calendar, CalendarDayButton }
+

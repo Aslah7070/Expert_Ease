@@ -42,6 +42,7 @@ export interface IExpertSignUp{
 
 export interface IExpert {
   _id: string;
+  payment:number
   firstName: string;
   lastName: string;
   profileImage:string;
@@ -76,4 +77,20 @@ export interface ExpertDaySlot {
   createdAt: string;
   updatedAt: string;
   __v: number;
+}
+
+export interface InnerSlot {
+  _id: string;
+  startTime: string;
+  endTime: string;
+  isBooked: boolean;
+}
+export interface SlotDate {
+  _id: string;
+  expertId: string;
+  date: string;
+  createdAt: string;
+  updatedAt: string;
+  __v: number;
+  slots: InnerSlot[];
 }

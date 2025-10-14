@@ -48,10 +48,21 @@ export class ExpertService{
       }
     }
 
-        static async findSlots(){
+        static async findSlots(page:number,limit:number){
        
       try {
-           const response=await axiosInstance.get(`/expert/slots`)
+           const response=await axiosInstance.get(`/expert/slots?page=${page}&limit=${limit}`)
+           console.log("dios",response)
+           return response.data
+      } catch (error) {
+        handleApiError(error)
+      }
+    }
+
+        static async findSlotsMonthBased(month:number,year:number){
+       
+      try {
+           const response=await axiosInstance.get(`/expert/monthlyslots?month=${month}&year=${year}`)
            console.log("dios",response)
            return response.data
       } catch (error) {

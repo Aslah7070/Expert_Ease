@@ -1,5 +1,5 @@
 
-import { Route, Routes } from 'react-router-dom'
+import { Navigate, Route, Routes } from 'react-router-dom'
 import Home from '../pages/Home'
 import Login from '../pages/Login'
 import SignUp from '../pages/SignUp'
@@ -8,21 +8,36 @@ import MainLayout from '../layout/MainLayout'
 import { AuthHydrator } from '../redux/hooks/hydrator'
 import ProtectedRoute from './ProtectedRoute'
 import UserRoutes from './UserRoutes'
-// import ExpertProfile from '../components/experts/Profile'
 import TermsConditions from '../pages/Terms-Conditions'
 import { PrivacyPolicy } from '../pages/Privacy-policy'
 import RefundPolicey from '../pages/Refund-policy'
 import PricingPolicy from '../pages/Pricing-policy'
 import FeedbackPolicy from '../pages/Feedback-policy'
 import ExpertRoutes from './ExpertRoutes'
+import { useAppSelector } from '../redux/hooks/hook'
 
 const AppRoutes = () => {
+  const { user,isAuthenticated } = useAppSelector((state) => state.auth);
   <AuthHydrator/>
+
   return (
   <Routes>
     <Route element={<MainLayout/>}>
-    <Route path='/' element={<Home/>} />
-    {/* <Route path='/user' element={<Home/>} /> */}
+
+        <Route
+          path="/"
+          element={
+            !isAuthenticated ? (
+              <Home />
+            ) : user?.role === 'CLIENT' ? (
+              <Navigate to="/user" replace />
+            ) : user?.role === 'DEV' ? (
+              <Navigate to="/expert" replace />
+            ) : (
+              <Home /> 
+            )
+          }
+        />
   
     <Route path='/about' element={<About/>} />
     <Route  path='/privacy-policy' element={<PrivacyPolicy/>} />

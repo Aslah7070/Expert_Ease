@@ -49,9 +49,6 @@ export function PaginationDemo() {
           )
         })}
 
-        {/* <PaginationItem>
-          <PaginationEllipsis />
-        </PaginationItem> */}
 
         <PaginationItem>
           <PaginationNext

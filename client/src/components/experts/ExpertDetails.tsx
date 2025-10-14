@@ -8,26 +8,33 @@ import {
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-import { ExpertController } from "../../controllers/expert/expert.controller";
 import type { IExpert } from "../../types/types";
 import { toTitleCase } from "../../lib/utils/to-camelCase";
 import { TruncatedText } from "../re_usables/truncated";
 import { DrawerDemo } from "../re_usables/Togglebox";
 import BookingDrower from "../user/Booking";
 import ExpertDetailsSkeleton from "../skeltens/ExpertProfile";
+import { UserController } from "../../controllers/user/user.controller";
 
 
 export default function ExpertDetails() {
   const [expert, setExpert] = useState<IExpert | null>(null);
   const [loading, setLoading] = useState(true);
+  const [isDrawerOpen, setIsDrawerOpen] = useState(false);
 
   const { id } = useParams();
+
+
+   useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, [id]);
   useEffect(() => {
+
     if (!id) return;
     const fetchExpert = async () => {
     try {
         setLoading(true)
-      const expert = await ExpertController.findExpert(id);
+      const expert = await UserController.findExpertById(id);
       setExpert(expert);
     } catch (error) {
       console.log(error)
@@ -122,6 +129,8 @@ My design journey started in 2015, sitting across my brother in our home office 
                 </button>
 
                 <DrawerDemo
+                  open={isDrawerOpen}
+  onOpenChange={setIsDrawerOpen}
                   label={
                     <button className="bg-black text-white w-32 px-1 py-2 rounded-md flex items-center gap-2 text-sm font-medium">
                       <BookKey size={16} />
@@ -129,7 +138,7 @@ My design journey started in 2015, sitting across my brother in our home office 
                     </button>
                   }
                 >
-                  <BookingDrower />
+                  <BookingDrower id={expert?.userId as unknown as string} expertName={expert.firstName} expertProfession={expert.profession} expertPrice={expert.payment}    onClose={() => setIsDrawerOpen(false)}/>
 
                 </DrawerDemo>
               </div>

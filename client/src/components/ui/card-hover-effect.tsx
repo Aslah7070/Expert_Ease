@@ -7,19 +7,13 @@ import { toTitleCase } from "../../lib/utils/to-camelCase";
 import { CircleArrowDown } from "lucide-react";
 import { Link } from "react-router-dom";
 import { HoverEffectSkeleton } from "../skeltens/ExpertList";
+import type { IExpert } from "../../types/types";
 
 export const HoverEffect = ({
   items,
   className,
 }: {
-  items: {
-    name: string;
-    experience: number;
-    link: string;
-    image: string;
-    role: string;
-    id: string;
-  }[];
+  items: IExpert[];
   className?: string;
 }) => {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
@@ -39,8 +33,8 @@ export const HoverEffect = ({
     >
       {items.map((item, idx) => (
         <Link
-          to={`/user/expert/${item.id}`}
-          key={item?.id}
+          to={`/user/expert/${item._id}`}
+          key={item?._id}
           className="relative group  block p-2 h-full w-full"
           onMouseEnter={() => setHoveredIndex(idx)}
           onMouseLeave={() => setHoveredIndex(null)}
@@ -64,18 +58,18 @@ export const HoverEffect = ({
           </AnimatePresence>
           <Card className="p-4 rounded-2xl shadow-md bg-gray-900 text-white flex flex-col gap-4">
             <CardImage
-              src={item.image}
-              alt={item.name}
+              src={item.profileImage}
+              alt={item.firstName}
               className="w-full h-62 object-cover rounded-xl "
             />
             <div className="flex flex-col justify-between ">
               <div className="flex justify-start items-center">
                 <div>
                   <CardTitle className="text-lg font-semibold">
-                    {toTitleCase(item.name)}
+                    {toTitleCase(item.firstName)}
                   </CardTitle>
                   <CardName className="text-sm text-gray-400">
-                    {toTitleCase(item.role)}
+                    {toTitleCase(item.profession)}
                   </CardName>
                 </div>
               </div>

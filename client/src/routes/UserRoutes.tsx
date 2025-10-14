@@ -7,6 +7,7 @@ import ExpertDetails from "../components/experts/ExpertDetails"
 import UserProfile from "../components/user/UserProfile"
 import ApprovalPage from "../components/experts/ApprovExpert"
 import ExpertProfile from "../components/experts/Profile"
+import NotFound from "../pages/NotFound"
 
 
 
@@ -21,6 +22,8 @@ const UserRoutes = () => {
     <Route  path="/profile" element={<UserProfile/>} />
     <Route  path="/approval" element={<ApprovalPage/>} />
        <Route path='/expert/register'  element={<ExpertProfile/>} />
+
+         <Route path="*" element={<NotFound />} />
    </Route>
  
  </Routes>

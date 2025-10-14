@@ -1,5 +1,6 @@
-import { toast } from "react-toastify";
+
 import axios from "axios";
+import toast from "react-hot-toast";
 
 export function handleApiError(error: unknown, defaultMessage = "An error occurred") {
   let message = defaultMessage;

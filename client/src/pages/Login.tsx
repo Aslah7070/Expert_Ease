@@ -12,10 +12,13 @@ import { useDispatch } from "react-redux";
 
 import { PasswordInput } from "../components/re_usables/passwordInputs";
 import type { ILogin } from "../types/types";
+import { useState } from "react";
+import { Spinner } from "flowbite-react";
 
 const Login = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
+  const [isLoading,setIsLoading]=useState(false)
 
   const formik = useFormik<ILogin>({
     initialValues: {
@@ -24,12 +27,15 @@ const Login = () => {
     },
     validationSchema: userLogin,
     onSubmit: async (values) => {
+      setIsLoading(true)
       const { email, password } = values;
       // console.log(values);
       try {
         await AuthController.login(email, password, "user", dispatch, navigate);
       } catch (error) {
         console.log("erro", error);
+      }finally{
+        setIsLoading(false)
       }
     },
   });
@@ -107,18 +113,19 @@ const Login = () => {
               className="w-full bg-primary cursor-pointer text-white py-6 mt-6 flex justify-center rounded-lg font-semibold border hover:border-black focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:ring-offset-1 transition transform hover:scale-105"
             >
               Login
+              <span > {isLoading&&<Spinner/>}</span>
             </Button>
             <Button
               // onClick={gooleLogin}
               variant={"google"}
               rounded={"md"}
               type="button"
-              // disabled={loading}
+              disabled={isLoading}
               className="flex justify-between cursor-pointer mt-5 text-white "
             >
               Continue with Google
               <img src={IMAGES.google} width={20} height={20} alt="google" />
-              {/* <span > {loading&&<Spinner/>}</span> */}
+              
             </Button>
           </form>
           <p className="text-center text-gray-600 mt-6 ">

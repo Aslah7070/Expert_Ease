@@ -24,8 +24,8 @@ type SlotCardProps = {
 
 export default function SlotCard({ date, slots }: SlotCardProps) {
   return (
-    <div className="w-full max-w-2xl bg-white shadow-md rounded-xl p-4 border border-gray-200">
-      {/* Date */}
+    <div className="w-full max-w-2xl  shadow-md rounded-xl p-4 border border-gray-200">
+     
       <h3 className="text-lg font-semibold text-gray-800 border-b pb-2 mb-3">
         {formatDateToIST(date)}
       </h3>
